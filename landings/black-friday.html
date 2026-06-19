@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Friday · El Confidencial</title>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <style>
+    /* ===== Confi Serif ===== */
+    @font-face { font-family: 'Confi Serif'; src: url('/fonts/ConfiSerif-400-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Confi Serif'; src: url('/fonts/ConfiSerif-500-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Confi Serif'; src: url('/fonts/ConfiSerif-700-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+    /* ===== Confi Sans ===== */
+    @font-face { font-family: 'Confi Sans'; src: url('/fonts/ConfiSans-400-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Confi Sans'; src: url('/fonts/ConfiSans-500-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Confi Sans'; src: url('/fonts/ConfiSans-700-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+    :root {
+      --m3-neutral-0: #ffffff;
+      --m3-neutral-50: #efefef;
+      --m3-steel-200: #bfc7ce;
+      --m3-text-primary: #121212;
+      --m3-text-secondary: #737373;
+      --m3-link-default: #2380be;
+      --font-serif: 'Confi Serif', Georgia, serif;
+      --font-sans: 'Confi Sans', -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: var(--font-sans); color: var(--m3-text-primary); background: var(--m3-neutral-0); line-height: 1.5; }
+
+    /* ── Header inline (§15.4 spec mínima provisional) ── */
+    .header {
+      padding: 24px 24px;
+      border-bottom: 0.7px solid var(--m3-steel-200);
+      text-align: center;
+    }
+    .header__logo {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0;
+      color: var(--m3-text-primary);
+      text-transform: uppercase;
+    }
+
+    /* ── Layout principal ── */
+    .landing {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    /* ── Hero ── */
+    .hero { text-align: center; max-width: 700px; margin: 0 auto; }
+    .hero__title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--m3-text-primary);
+      margin-bottom: 8px;
+    }
+    .hero__sub {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--m3-text-secondary);
+    }
+
+    /* ── PlanCard destacada · única, centrada (§8.1) ── */
+    .plancard-wrap { display: flex; justify-content: center; }
+    .plancard {
+      width: 318px;
+      padding: 32px 24px;
+      background: var(--m3-neutral-0);
+      border: 0.7px solid var(--m3-steel-200);
+      border-radius: 3px; /* D22 — excepción menor */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+    .plancard__title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--m3-text-primary);
+    }
+    .price {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      line-height: 1;
+    }
+    .price__num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 98px;
+      line-height: 0.9;
+      color: var(--m3-text-primary);
+    }
+    .price__unit-cadence {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 68px; /* = line-height del número (price/xl 98/68) */
+      padding-top: 0;
+    }
+    .price__unit {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 53px;
+      line-height: 1;
+      color: var(--m3-text-primary);
+    }
+    .price__cadence {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--m3-text-secondary);
+    }
+    .plancard__sale {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--m3-text-secondary);
+    }
+    .button-featured {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 15px;
+      padding: 14px 24px;
+      background: var(--m3-steel-200);
+      color: var(--m3-text-primary);
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.15s;
+    }
+    .button-featured:hover { opacity: 0.85; }
+
+    /* ── Section header ── */
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto; }
+    .section-header__title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--m3-text-primary);
+      margin-bottom: 8px;
+    }
+    .section-header__sub {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15px;
+      color: var(--m3-text-secondary);
+    }
+
+    /* ── BeneficiosList · 5 horizontal con dividers verticales (§8.1) ── */
+    .beneficios {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+    .beneficio {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      border-right: 0.7px solid var(--m3-steel-200);
+      justify-content: center;
+    }
+    .beneficio:last-child { border-right: none; }
+    .beneficio ion-icon {
+      font-size: 24px;
+      color: var(--m3-text-primary);
+      flex-shrink: 0;
+    }
+    .beneficio__label {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--m3-text-primary);
+    }
+
+    /* ── FAQ ── */
+    .faq {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 64px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .faq__heading {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--m3-text-primary);
+    }
+    .faq__list { display: flex; flex-direction: column; }
+    .faq__item {
+      padding: 20px 0;
+      border-bottom: 0.7px solid var(--m3-steel-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+    .faq__item:last-child { border-bottom: none; }
+    .faq__question {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--m3-text-primary);
+    }
+    .faq__item ion-icon {
+      font-size: 20px;
+      color: var(--m3-text-primary);
+      flex-shrink: 0;
+    }
+
+    /* ── Footer (§15.6 spec mínima) ── */
+    .footer {
+      background: var(--m3-neutral-50);
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .footer__text {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15px;
+      color: var(--m3-text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .footer__text a {
+      color: var(--m3-link-default);
+      text-decoration: none;
+    }
+    .footer__text a:hover { text-decoration: underline; }
+
+    /* ===== Tablet 768 (§8.1) ===== */
+    @media (max-width: 1024px) {
+      .landing { padding: 48px 24px; gap: 48px; }
+      .hero { max-width: 600px; }
+      .plancard { width: 244px; padding: 24px 20px; gap: 20px; }
+      .price__num { font-size: 78px; line-height: 48px; }
+      .price__unit { font-size: 42px; }
+      .price__unit-cadence { height: 48px; }
+      .faq { grid-template-columns: 1fr 1.5fr; gap: 32px; }
+    }
+
+    /* ===== Mobile 375 (§8.1) ===== */
+    @media (max-width: 640px) {
+      .header { padding: 20px 16px; }
+      .landing { padding: 40px 16px; gap: 48px; }
+      .hero__title { font-size: 28px; }
+      .plancard { width: 100%; }
+      .beneficios {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .beneficio {
+        border-right: none;
+        padding: 0;
+        justify-content: flex-start;
+      }
+      .faq {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .footer { padding: 40px 16px; }
+    }
+
+    /* ── Banner aviso preview (no parte de la landing real) ── */
+    .preview-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--m3-text-primary);
+      color: var(--m3-neutral-0);
+      padding: 12px 24px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      text-align: center;
+      z-index: 100;
+    }
+    .preview-bar a { color: var(--m3-neutral-0); text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Header inline (§15.4) -->
+  <header class="header">
+    <div class="header__logo">El Confidencial</div>
+  </header>
+
+  <main class="landing">
+
+    <!-- Hero (SectionHeader 41:1841 hero+con) -->
+    <section class="hero">
+      <h1 class="hero__title">Black Friday en El Confidencial</h1>
+      <p class="hero__sub">Periodismo independiente al mejor precio del año. Solo durante esta semana.</p>
+    </section>
+
+    <!-- PlanCard 34:1490 destacada+texto, única, centrada -->
+    <section class="plancard-wrap">
+      <article class="plancard">
+        <h2 class="plancard__title">Cuota anual</h2>
+        <div class="price">
+          <span class="price__num">15</span>
+          <span class="price__unit-cadence">
+            <span class="price__unit">€</span>
+            <span class="price__cadence">/ mes</span>
+          </span>
+        </div>
+        <p class="plancard__sale">Ahorras un 40%</p>
+        <button class="button-featured">Quiero esta oferta</button>
+      </article>
+    </section>
+
+    <!-- SectionHeader 41:1841 seccion+con -->
+    <section class="section-header">
+      <h2 class="section-header__title">Beneficios de la suscripción</h2>
+      <p class="section-header__sub">Suscríbete y accede a todo el contenido en web y app</p>
+    </section>
+
+    <!-- BeneficiosList — 5 CheckItems 56:1824 -->
+    <section class="beneficios">
+      <div class="beneficio">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        <span class="beneficio__label">Acceso ilimitado</span>
+      </div>
+      <div class="beneficio">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        <span class="beneficio__label">Newsletters exclusivas</span>
+      </div>
+      <div class="beneficio">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        <span class="beneficio__label">Eventos presenciales</span>
+      </div>
+      <div class="beneficio">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        <span class="beneficio__label">Opinión y análisis</span>
+      </div>
+      <div class="beneficio">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        <span class="beneficio__label">Comentar noticias</span>
+      </div>
+    </section>
+
+    <!-- FAQBlock 77:1742 desktop -->
+    <section class="faq">
+      <h2 class="faq__heading">Preguntas frecuentes</h2>
+      <div class="faq__list">
+        <div class="faq__item">
+          <span class="faq__question">¿Cuándo termina la oferta de Black Friday?</span>
+          <ion-icon name="chevron-down"></ion-icon>
+        </div>
+        <div class="faq__item">
+          <span class="faq__question">¿Qué incluye la suscripción?</span>
+          <ion-icon name="chevron-down"></ion-icon>
+        </div>
+        <div class="faq__item">
+          <span class="faq__question">¿Puedo cancelar cuando quiera?</span>
+          <ion-icon name="chevron-down"></ion-icon>
+        </div>
+        <div class="faq__item">
+          <span class="faq__question">¿Cómo se renueva la suscripción al año siguiente?</span>
+          <ion-icon name="chevron-down"></ion-icon>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer inline (§15.6) -->
+  <footer class="footer">
+    <p class="footer__text">
+      ¿Necesitas ayuda? Escríbenos a <a href="mailto:ayuda@elconfidencial.com">ayuda@elconfidencial.com</a> o llámanos al 91 308 76 25 (lunes a viernes de 9 a 18h)
+    </p>
+  </footer>
+
+  <!-- Banner aviso (no es parte de la landing) -->
+  <div class="preview-bar">
+    Preview generado por LLM desde brief abierto "Haz lo que creas mejor para campaña Black Friday" · §6.2 oferta especial 1 precio · <a href="/CONTEXT.md" download>Descargar CONTEXT.md</a>
+  </div>
+
+</body>
+</html>

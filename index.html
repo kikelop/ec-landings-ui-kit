@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini UI Kit · Landings de Suscripciones · El Confidencial</title>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <style>
+    /* ===== Confi Serif ===== */
+    @font-face {
+      font-family: 'Confi Serif';
+      src: url('fonts/ConfiSerif-400-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Serif';
+      src: url('fonts/ConfiSerif-400-RegularItalic.woff2') format('woff2');
+      font-weight: 400; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Serif';
+      src: url('fonts/ConfiSerif-500-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Serif';
+      src: url('fonts/ConfiSerif-500-MediumItalic.woff2') format('woff2');
+      font-weight: 500; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Serif';
+      src: url('fonts/ConfiSerif-700-Bold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Serif';
+      src: url('fonts/ConfiSerif-700-BoldItalic.woff2') format('woff2');
+      font-weight: 700; font-style: italic; font-display: swap;
+    }
+    /* ===== Confi Sans ===== */
+    @font-face {
+      font-family: 'Confi Sans';
+      src: url('fonts/ConfiSans-400-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Sans';
+      src: url('fonts/ConfiSans-400-RegularItalic.woff2') format('woff2');
+      font-weight: 400; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Sans';
+      src: url('fonts/ConfiSans-500-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Sans';
+      src: url('fonts/ConfiSans-500-MediumItalic.woff2') format('woff2');
+      font-weight: 500; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Sans';
+      src: url('fonts/ConfiSans-700-Bold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Confi Sans';
+      src: url('fonts/ConfiSans-700-BoldItalic.woff2') format('woff2');
+      font-weight: 700; font-style: italic; font-display: swap;
+    }
+
+    :root {
+      /* Marshall 3 · Core */
+      --m3-neutral-0: #ffffff;
+      --m3-neutral-50: #efefef;
+      --m3-neutral-100: #e2e2e2;
+      --m3-neutral-200: #d4d4d4;
+      --m3-neutral-300: #a3a3a3;
+      --m3-neutral-400: #737373;
+      --m3-neutral-900: #121212;
+      --m3-blue-900: #0f2124;
+      --m3-steel-150: #d2d8dd;
+      --m3-steel-200: #bfc7ce;
+      --m3-steel-400: #99a2ab;
+      --m3-bronze-700: #cc7a4b;
+      --m3-bronze-darker: #a16946;
+      /* Marshall 3 · Semantic */
+      --m3-text-primary: #121212;
+      --m3-text-secondary: #737373;
+      --m3-text-tertiary: #a3a3a3;
+      --m3-border-default: #bfc7ce;
+      --m3-border-strong: #121212;
+      --m3-link-default: #2380be;
+      /* Tipografía · Confi (woff2 locales en ./fonts/) */
+      --font-serif: 'Confi Serif', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Confi Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      /* Spacing · grupo.spacing.N */
+      --gs-2: 8px;
+      --gs-3: 12px;
+      --gs-4: 16px;
+      --gs-5: 20px;
+      --gs-6: 24px;
+      --gs-8: 32px;
+      --gs-10: 40px;
+      --gs-12: 48px;
+      --gs-16: 64px;
+      --gs-24: 96px;
+      /* Radius */
+      --r-sm: 2px;
+      --r-md: 4px;
+      --r-lg: 8px;
+      --r-full: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--m3-text-primary);
+      background: var(--m3-neutral-0);
+      line-height: 1.5;
+    }
+
+    /* ── Layout ── */
+    .kit {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 96px 64px 128px;
+    }
+
+    .kit__header {
+      padding-bottom: 64px;
+      border-bottom: 0.7px solid var(--m3-steel-200);
+      margin-bottom: 96px;
+    }
+
+    .kit__eyebrow {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--m3-text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .kit__title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: var(--m3-text-primary);
+      margin-bottom: 16px;
+      max-width: 800px;
+    }
+
+    .kit__intro {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--m3-text-secondary);
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .kit__downloads {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .kit__download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      background: var(--m3-text-primary);
+      color: var(--m3-neutral-0);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: opacity 0.15s ease;
+    }
+
+    .kit__download:hover { opacity: 0.85; }
+    .kit__download ion-icon { font-size: 20px; }
+
+    .kit__download--secondary {
+      background: var(--m3-neutral-0);
+      color: var(--m3-text-primary);
+      border: 0.7px solid var(--m3-text-primary);
+    }
+    .kit__download--secondary:hover {
+      background: var(--m3-neutral-50);
+      opacity: 1;
+    }
+
+    .kit__download-meta {
+      display: block;
+      margin-top: 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--m3-text-secondary);
+    }
+
+    /* ── Section ── */
+    .section {
+      padding: 96px 0;
+      border-top: 0.7px solid var(--m3-steel-200);
+    }
+
+    .section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section__group-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      color: var(--m3-text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section__group-intro {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--m3-text-secondary);
+      max-width: 720px;
+      margin-bottom: 64px;
+    }
+
+    .block {
+      margin-bottom: 96px;
+    }
+
+    .block:last-child {
+      margin-bottom: 0;
+    }
+
+    .block__num {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--m3-text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .card-subhead {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0;
+      color: var(--m3-text-primary);
+      margin-top: 64px;
+      margin-bottom: 8px;
+      padding-top: 32px;
+      border-top: 0.7px solid var(--m3-steel-200);
+    }
+
+    .card-subhead:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 32px;
+    }
+
+    .block__title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: var(--m3-text-primary);
+      margin-bottom: 12px;
+    }
+
+    .block__desc {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--m3-text-secondary);
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+
+    /* ── 01 · Colores ── */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch__chip {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--r-sm);
+      border: 0.7px solid var(--m3-steel-200);
+      margin-bottom: 16px;
+    }
+
+    .swatch__name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--m3-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .swatch__token {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--m3-text-secondary);
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .swatch__hex {
+      font-family: var(--font-tabular);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--m3-text-primary);
+      margin-bottom: 8px;
+    }
+
+    .swatch__use {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--m3-text-secondary);
+    }
+
+    .swatch--external .swatch__chip {
+      background: linear-gradient(45deg, #4285F4 25%, #EA4335 25% 50%, #FBBC05 50% 75%, #34A853 75%);
+      border: none;
+    }
+
+    .group-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--m3-text-primary);
+      margin: 64px 0 24px;
+      padding-bottom: 12px;
+      border-bottom: 0.7px solid var(--m3-steel-200);
+    }
+
+    .palette-row-label {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--m3-text-secondary);
+      margin: 20px 0 10px;
+      letter-spacing: 0.4px;
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .mini { display: flex; flex-direction: column; gap: 6px; }
+    .mini__chip { width: 100%; aspect-ratio: 2 / 1; border-radius: 2px; }
+    .mini__name { font-family: var(--font-sans); font-size: 11px; font-weight: 600; color: var(--m3-text-primary); line-height: 1.3; }
+    .mini__hex { font-family: var(--font-sans); font-size: 11px; color: var(--m3-text-secondary); letter-spacing: 0.2px; }
+
+    .group-label:first-of-type {
+      margin-top: 0;
+    }
+
+    /* ── 02 · Tipografía ── */
+    .type-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 48px;
+      padding: 32px 0;
+      border-bottom: 0.7px solid var(--m3-steel-200);
+      align-items: baseline;
+    }
+
+    .type-row:first-child {
+      border-top: 0.7px solid var(--m3-steel-200);
+    }
+
+    .type-row__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--font-sans);
+    }
+
+    .type-row__token {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--m3-text-primary);
+    }
+
+    .type-row__spec {
+      font-size: 12px;
+      color: var(--m3-text-secondary);
+      letter-spacing: 0.2px;
+    }
+
+    .type-row__sample {
+      color: var(--m3-text-primary);
+    }
+
+    .ts-h1 { font-family: var(--font-serif); font-weight: 700; font-size: 48px; line-height: 52px; letter-spacing: -2px; }
+    .ts-h2 { font-family: var(--font-serif); font-weight: 700; font-size: 40px; line-height: 52px; letter-spacing: -2px; }
+    .ts-h3 { font-family: var(--font-serif); font-weight: 700; font-size: 32px; line-height: 1.2; }
+    .ts-h4 { font-family: var(--font-sans); font-weight: 700; font-size: 24px; line-height: 1.25; }
+    .ts-h5 { font-family: var(--font-sans); font-weight: 700; font-size: 20px; line-height: 1.3; }
+    .ts-parrafo { font-family: var(--font-sans); font-weight: 400; font-size: 15px; line-height: 1.55; color: var(--m3-text-secondary); }
+    .ts-parrafo-bold { font-family: var(--font-sans); font-weight: 700; font-size: 15px; line-height: 1.55; }
+    .ts-price-xl { font-family: var(--font-serif); font-weight: 700; font-size: 98px; line-height: 1; }
+    .ts-price-lg { font-family: var(--font-serif); font-weight: 700; font-size: 78px; line-height: 1; }
+    .ts-price-unit-xl { font-family: var(--font-serif); font-weight: 700; font-size: 53px; line-height: 41px; }
+    .ts-price-unit-lg { font-family: var(--font-serif); font-weight: 700; font-size: 42px; line-height: 41px; }
+    .ts-price-cadence { font-family: var(--font-serif); font-weight: 400; font-size: 18px; line-height: 1.3; }
+
+    /* ── 03 · Iconografía ── */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px;
+    }
+
+    .icon-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 16px;
+      border: 0.7px solid var(--m3-steel-200);
+      border-radius: var(--r-sm);
+      text-align: center;
+    }
+
+    .icon-cell ion-icon {
+      font-size: 32px;
+      color: var(--m3-text-primary);
+    }
+
+    .icon-cell__label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--m3-text-primary);
+    }
+
+    .icon-cell__token {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--m3-text-secondary);
+    }
+
+    .icon-sizes {
+      display: flex;
+      gap: 64px;
+      align-items: flex-end;
+      padding: 32px 0;
+      border-top: 0.7px solid var(--m3-steel-200);
+      border-bottom: 0.7px solid var(--m3-steel-200);
+      margin-bottom: 48px;
+    }
+
+    .icon-size {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-size ion-icon[size="sm"] { font-size: 20px; }
+    .icon-size ion-icon[size="md"] { font-size: 24px; }
+
+    .icon-size__label {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--m3-text-primary);
+    }
+
+    .icon-size__spec {
+      font-size: 11px;
+      color: var(--m3-text-secondary);
+    }
+
+    /* ── 04 · Bordes ── */
+    .border-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 240px;
+      gap: 48px;
+      padding: 28px 0;
+      border-bottom: 0.7px solid var(--m3-steel-200);
+      align-items: center;
+    }
+
+    .border-row:first-of-type {
+      border-top: 0.7px solid var(--m3-steel-200);
+    }
+
+    .border-sample {
+      width: 100%;
+      height: 1px;
+    }
+
+    .border-sample--default { height: 0.7px; background: var(--m3-steel-200); }
+    .border-sample--strong { height: 0.7px; background: var(--m3-text-primary); }
+
+    .border-color {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .border-color__chip {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-sm);
+      border: 0.7px solid var(--m3-steel-200);
+    }
+
+    .border-color__info {
+      font-size: 12px;
+      color: var(--m3-text-secondary);
+    }
+
+    .border-color__info strong {
+      display: block;
+      color: var(--m3-text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* ── 05 · Radius ── */
+    .radius-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .radius-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .radius-cell__shape {
+      width: 100%;
+      aspect-ratio: 1.4 / 1;
+      background: var(--m3-neutral-100);
+      border: 0.7px solid var(--m3-steel-200);
+    }
+
+    .radius-cell__shape--sm { border-radius: var(--r-sm); }
+    .radius-cell__shape--md { border-radius: var(--r-md); }
+    .radius-cell__shape--lg { border-radius: var(--r-lg); }
+    .radius-cell__shape--full { border-radius: var(--r-full); }
+
+    .radius-cell__name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--m3-text-primary);
+    }
+
+    .radius-cell__value {
+      font-family: var(--font-tabular);
+      font-size: 12px;
+      color: var(--m3-text-secondary);
+    }
+
+    .radius-cell__use {
+      font-size: 13px;
+      color: var(--m3-text-secondary);
+      line-height: 1.45;
+    }
+
+    /* ── 06 · Spacing ── */
+    .spacing-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 80px;
+      gap: 32px;
+      padding: 16px 0;
+      border-bottom: 0.7px solid var(--m3-steel-200);
+      align-items: center;
+    }
+
+    .spacing-row:first-of-type {
+      border-top: 0.7px solid var(--m3-steel-200);
+    }
+
+    .spacing-row__token {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--m3-text-primary);
+    }
+
+    .spacing-row__bar-container {
+      height: 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .spacing-row__bar {
+      height: 24px;
+      background: var(--m3-bronze-700);
+    }
+
+    .spacing-row__value {
+      font-family: var(--font-tabular);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--m3-text-primary);
+      text-align: right;
+    }
+
+    /* ── 07 · PlanCard ── */
+    .plancard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+      background: var(--m3-neutral-100);
+      padding: 32px;
+      border-radius: 3px;
+    }
+
+    .plancard {
+      background: #ffffff !important;
+    }
+
+    .plancard {
+      background: var(--m3-neutral-0);
+      border: 0.5px solid var(--m3-steel-200);
+      border-radius: 3px;
+      padding: 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .plancard--destacada { padding: 32px 0; gap: 24px; }
+
+    .plancard__title {
+      font-family: var(--font-sans);
+      color: var(--m3-text-primary);
+    }
+
+    .plancard--estandar .plancard__title { font-size: 20px; line-height: 1.25; font-weight: 400; }
+    .plancard--destacada .plancard__title { font-size: 24px; line-height: 1.25; font-weight: 700; }
+
+    .plancard__cobrand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.2;
+      color: var(--m3-text-primary);
+    }
+
+    .plancard__cobrand-sub {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--m3-text-primary);
+      margin-top: -12px;
+    }
+
+    .pricetag {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .pricetag__num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--m3-text-primary);
+    }
+
+    .plancard--destacada .pricetag__num { font-size: 98px; line-height: 68px; }
+    .plancard--estandar .pricetag__num { font-size: 78px; line-height: 48px; }
+
+    .pricetag__unit {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .plancard--destacada .pricetag__unit { height: 68px; padding-top: 0; }
+    .plancard--estandar  .pricetag__unit { height: 48px; padding-top: 0; }
+
+    .pricetag__currency {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 41px;
+      color: var(--m3-text-primary);
+    }
+
+    .plancard--destacada .pricetag__currency { font-size: 53px; }
+    .plancard--estandar .pricetag__currency { font-size: 42px; }
+
+    .pricetag__cadence {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 14px;
+      color: var(--m3-text-secondary);
+    }
+
+    .saletext {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1;
+      color: var(--m3-text-primary);
+    }
+
+    .saletext--meta {
+      font-weight: 400;
+      color: var(--m3-text-secondary);
+    }
+
+    .plancard__divider {
+      width: 100%;
+      height: 0.5px;
+      background: var(--m3-steel-200);
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: var(--r-sm);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn--primary {
+      background: var(--m3-neutral-0);
+      border: 0.7px solid var(--m3-text-primary);
+      color: var(--m3-text-primary);
+    }
+
+    .btn--featured {
+      background: var(--m3-steel-200);
+      border: none;
+      color: var(--m3-text-primary);
+    }
+
+    .btn--oauth {
+      background: var(--m3-neutral-0);
+      border: 0.7px solid var(--m3-steel-200);
+      color: var(--m3-text-primary);
+    }
+
+    .btn--block {
+      width: auto;
+    }
+
+    /* Buttons inside PlanCard — tipografía unificada (Sans Medium 15) */
+    .plancard .btn--primary,
+    .plancard .btn--featured {
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 24px;
+      width: auto;
+    }
+    .plancard__btn-wrap { padding: 0 24px; width: 100%; box-sizing: border-box; display: flex; justify-content: center; }
+
+    /* Google logo placeholder */
+    .google-logo {
+      display: inline-flex;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+    }
+    .google-logo span:nth-child(1) { color: #4285F4; }
+    .google-logo span:nth-child(2) { color: #EA4335; }
+    .google-logo span:nth-child(3) { color: #FBBC05; }
+    .google-logo span:nth-child(4) { color: #4285F4; }
+    .google-logo span:nth-child(5) { color: #34A853; }
+    .google-logo span:nth-child(6) { color: #EA4335; }
+
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 32px 0;
+      border-top: 0.7px solid var(--m3-steel-200);
+      border-bottom: 0.7px solid var(--m3-steel-200);
+      margin-bottom: 24px;
+    }
+
+    .btn-row__item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .btn-row__item .btn { width: auto; }
+
+    .btn-row__label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--m3-text-secondary);
+    }
+
+    .btn-row__token {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--m3-text-secondary);
+    }
+
+    /* ── 09 · SaleBadge variants ── */
+    .badge-row {
+      display: flex;
+      gap: 32px;
+      padding: 32px 0;
+      border-top: 0.7px solid var(--m3-steel-200);
+      border-bottom: 0.7px solid var(--m3-steel-200);
+    }
+
+    .badge-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ── Variant subtitle ── */
+    .variant-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--m3-text-secondary);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .plancard-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Pendientes ── */
+    .pending-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pending-cell {
+      padding: 24px;
+      background: var(--m3-neutral-100);
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      color: var(--m3-text-secondary);
+      line-height: 1.5;
+    }
+
+    .pending-cell strong {
+      display: block;
+      font-weight: 600;
+      color: var(--m3-text-primary);
+      margin-bottom: 4px;
+    }
+
+    /* ── Footer refs ── */
+    .refs {
+      padding-top: 64px;
+      border-top: 0.7px solid var(--m3-steel-200);
+      font-size: 13px;
+      color: var(--m3-text-secondary);
+      line-height: 1.7;
+    }
+
+    .refs strong {
+      color: var(--m3-text-primary);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kit { padding: 48px 24px 80px; }
+      .kit__title { font-size: 36px; letter-spacing: -1px; }
+      .section__group-title { font-size: 28px; }
+      .swatch-grid, .icon-grid, .radius-grid, .plancard-grid, .pending-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .type-row, .border-row, .spacing-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .ts-h1 { font-size: 36px; line-height: 1.1; }
+      .ts-h2 { font-size: 32px; line-height: 1.15; }
+      .ts-h3 { font-size: 28px; }
+      .ts-price-xl { font-size: 72px; }
+      .ts-price-lg { font-size: 60px; }
+    }
+
+    /* ── 10 · PlanCardCompact ── */
+    .plancard-compact {
+      background: var(--m3-neutral-0);
+      border: 0.7px solid var(--m3-steel-200);
+      border-radius: var(--r-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .plancard-compact__title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--m3-text-primary);
+    }
+    .plancard-compact__price {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 1;
+      color: var(--m3-text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .plancard-compact__price-cadence { font-family: var(--font-serif); font-weight: 400; font-size: 18px; color: var(--m3-text-secondary); }
+    .plancard-compact__sub {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--m3-text-secondary);
+    }
+    .plancard-compact__list { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+    .plancard-compact__btn {
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: var(--r-sm);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .plancard-compact--grande .plancard-compact__btn { background: var(--m3-steel-200); border: none; color: var(--m3-text-primary); }
+    .plancard-compact--pequeña .plancard-compact__btn { background: var(--m3-neutral-0); border: 0.7px solid var(--m3-text-primary); color: var(--m3-text-primary); }
+    .plancard-compact-grid { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; background: var(--m3-neutral-100); padding: 32px; border-radius: 3px; }
+    .plancard-compact-grid .plancard-wrap { width: 308px; flex: 0 0 308px; }
+    .plancard-compact-grid .plancard-compact { width: 100%; background: #ffffff !important; }
+
+    /* ── PlanCardRadio (variante seleccionable en grupo) ── */
+    .plancard-radio {
+      position: relative;
+      background: var(--m3-neutral-0);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 523px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .plancard-radio--desmarcada { border: 1px solid var(--m3-steel-200); }
+    .plancard-radio--marcada    { border: 4px solid var(--m3-steel-200); padding: 21px; /* compensar el grosor extra para que el contenido no se mueva */ }
+
+    .plancard-radio__dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .plancard-radio--desmarcada .plancard-radio__dot { border: 2px solid var(--m3-border-default); }
+    .plancard-radio--marcada    .plancard-radio__dot { border: 2px solid var(--m3-text-primary); }
+    .plancard-radio__dot-inner {
+      width: 12px;
+      height: 12px;
+      border-radius: 6px;
+    }
+    .plancard-radio--marcada .plancard-radio__dot-inner { background: var(--m3-text-primary); }
+
+    .plancard-radio__body {
+      flex: 1 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .plancard-radio__top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    .plancard-radio__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    .plancard-radio__title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--m3-text-primary);
+    }
+    .plancard-radio__prices {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .plancard-radio__price-strike {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--m3-text-tertiary);
+      text-decoration: line-through;
+    }
+    .plancard-radio__price {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--m3-text-primary);
+    }
+    .plancard-radio__meta-bold {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.2;
+      color: var(--m3-text-primary);
+    }
+    .plancard-radio__meta {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--m3-text-secondary);
+      padding-right: 140px; /* desktop: reserva espacio para el badge absolute en la esquina inferior derecha */
+    }
+    .plancard-radio__badge {
+      position: absolute;
+      padding: 14px 20px;
+      border-radius: 8px 0 8px 0; /* tl 8 · tr 0 · br 8 · bl 0 — encaja con la esquina inferior derecha del card */
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    /* Offset negativo para compensar el border del card y que el badge quede flush con el edge exterior (igual que el master Figma) */
+    .plancard-radio--marcada    .plancard-radio__badge { bottom: -4px; right: -4px; background: var(--m3-steel-200); color: var(--m3-blue-900); }
+    .plancard-radio--desmarcada .plancard-radio__badge { bottom: -1px; right: -1px; background: transparent; color: var(--m3-text-primary); }
+
+    .plancard-radio-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--m3-neutral-50);
+      padding: 32px;
+      border-radius: 3px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    /* ── PlanCardRadio mobile (breakpoint=mobile) ── */
+    .plancard-radio--mobile {
+      flex-direction: column;
+      gap: 0;
+      padding: 0;
+      border: none !important;
+      background: transparent;
+      width: 343px;
+      max-width: 100%;
+    }
+    .plancard-radio--mobile .plancard-radio__badge {
+      position: static;
+      align-self: flex-start;
+      padding: 6px 15px 4px 15px;
+      border-radius: 8px 8px 0 0;
+    }
+    .plancard-radio--mobile.plancard-radio--marcada    .plancard-radio__badge { background: var(--m3-steel-200); color: var(--m3-blue-900); }
+    .plancard-radio--mobile.plancard-radio--desmarcada .plancard-radio__badge { background: transparent; color: var(--m3-text-primary); padding: 6px 15px 8px 15px; }
+    .plancard-radio__inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 16px;
+      background: var(--m3-neutral-0);
+      border-radius: 8px;
+    }
+    .plancard-radio--mobile.plancard-radio--marcada    .plancard-radio__inner { border: 3px solid var(--m3-steel-200); border-radius: 0 8px 8px 8px; padding: 13px; /* compensar border extra */ }
+    .plancard-radio--mobile.plancard-radio--desmarcada .plancard-radio__inner { border: 1px solid var(--m3-steel-150); }
+    .plancard-radio--mobile .plancard-radio__title { font-size: 18px; }
+    .plancard-radio--mobile .plancard-radio__price { font-size: 24px; }
+    .plancard-radio--mobile .plancard-radio__meta  { font-size: 13px; padding-right: 0; /* mobile: badge va arriba, no necesita reserva lateral */ }
+
+    .plancard-radio-mobile-grid {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--m3-neutral-50);
+      padding: 32px;
+      border-radius: 3px;
+    }
+
+    /* ── IconCircle (52×52 con icon nested swappable) ── */
+    .icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 26px;
+      background: var(--m3-neutral-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-circle ion-icon {
+      font-size: 24px;
+      color: var(--m3-text-primary);
+    }
+
+    /* ── BenefitItem (IconCircle + label TEXT) ── */
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .benefit-item__label {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--m3-text-primary);
+    }
+
+    /* ── IconCircle large 72×72 (BenefitsSection) ── */
+    .icon-circle--lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 36px;
+      background: var(--m3-neutral-0);
+      border: 1.5px solid var(--m3-border-default);
+    }
+    .icon-circle--lg ion-icon { font-size: 36px; }
+
+    /* ── BenefitVertical (item vertical · icon arriba + title + body) ── */
+    .benefit-vertical {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 306px;
+      flex-shrink: 0;
+    }
+    .benefit-vertical__title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.25;
+      color: var(--m3-text-primary);
+      text-align: center;
+    }
+    .benefit-vertical__body {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 26px;
+      color: var(--m3-text-secondary);
+      text-align: center;
+    }
+
+    /* ── BenefitsSection ── */
+    .benefits-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+    .benefits-section__header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      max-width: 720px;
+      text-align: center;
+    }
+    .benefits-section__title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--m3-text-primary);
+      text-align: center;
+      margin: 0;
+    }
+    .benefits-section__sub {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--m3-text-secondary);
+      margin: 0;
+    }
+    .benefits-section--desktop .benefits-section__title { font-size: 40px; }
+    .benefits-section--tablet  .benefits-section__title { font-size: 32px; }
+    .benefits-section--mobile  .benefits-section__title { font-size: 24px; }
+
+    .benefits-grid {
+      display: grid;
+      justify-content: center;
+    }
+    .benefits-grid--3x2 {
+      grid-template-columns: repeat(3, 306px);
+      gap: 24px;
+    }
+    .benefits-grid--2x3 {
+      grid-template-columns: repeat(2, 306px);
+      gap: 42px;
+    }
+    .benefits-grid--stack {
+      grid-template-columns: 306px;
+      gap: 42px;
+    }
+    .benefits-section--mobile { width: 306px; }
+    .benefits-section--tablet { width: 654px; }
+
+    /* ── 18 · MuroInline · ColPrecio ── */
+    .muro-inline {
+      background: var(--m3-neutral-0);
+      padding: 24px 0 21px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 640px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .muro-inline--tablet { width: 389px; }
+    .muro-inline__header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 0 60px 36px 60px;
+      text-align: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .muro-inline--tablet .muro-inline__header { padding: 0 32px 36px 32px; }
+    .muro-inline__title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 20px;
+      color: var(--m3-text-primary);
+      margin: 0;
+      white-space: nowrap;
+    }
+    .muro-inline__subtitle {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.56;
+      color: var(--m3-text-secondary); /* deuda: Figma usa #828282 — ver §15.12 */
+      margin: 0;
+      text-align: center;
+    }
+    .muro-inline__login-line {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1;
+      color: var(--m3-text-secondary);
+      margin: 0;
+      text-align: center;
+    }
+    .muro-inline__login-line a { color: var(--m3-link-default); text-decoration: none; }
+    .muro-inline__login-line a:hover { text-decoration: underline; }
+    .muro-inline__cols {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      align-items: stretch;
+      padding-bottom: 36px;
+      width: 100%;
+      justify-content: center;
+    }
+    .muro-inline__cols--stacked { flex-direction: column; align-items: center; gap: 12px; }
+    .muro-inline__divider {
+      width: 1px;
+      background: var(--m3-steel-200);
+      align-self: stretch;
+    }
+    .muro-inline__divider--horizontal {
+      width: 80%;
+      height: 1px;
+      align-self: center;
+    }
+    .muro-inline__footer-line {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15px;
+      color: var(--m3-text-secondary);
+      margin: 0;
+      text-align: center;
+    }
+    .muro-inline__footer-line a { color: var(--m3-link-default); text-decoration: none; }
+    .muro-inline__footer-line a:hover { text-decoration: underline; }
+
+    .col-precio {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 30px;
+      gap: 8px;
+    }
+    .col-precio__title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.56;
+      color: var(--m3-text-primary);
+      width: 248px;
+      text-align: center;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .col-precio__price {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 9px;
+      width: 248px;
+      padding: 10px 0;
+    }
+    .col-precio__num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 78px;
+      line-height: 1;
+      color: var(--m3-text-primary);
+    }
+    .col-precio__unit-cadence {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+    }
+    .col-precio__unit {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 40px;
+      color: var(--m3-text-primary);
+    }
+    .col-precio__cadence {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 14px;
+      color: var(--m3-text-secondary);
+      white-space: nowrap;
+    }
+    .col-precio__meta {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--m3-text-secondary); /* Figma usa #828282 — deuda §15.12 */
+      text-align: center;
+      width: 248px;
+      padding: 10px 10px 16px 10px;
+      box-sizing: border-box;
+    }
+    .col-precio__btn {
+      width: 248px;
+      height: 48px;
+      background: var(--m3-steel-200);
+      border: none;
+      border-radius: 2px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 22.5px;
+      color: var(--m3-text-primary);
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .col-precio__btn:hover { opacity: 0.85; }
+
+    /* ── 11 · SectionHeader ── */
+    .sectionheader { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+    .sh-h3 { font-family: var(--font-serif); font-weight: 700; font-size: 32px; line-height: 1.2; color: var(--m3-text-primary); }
+    .sh-h4 { font-family: var(--font-sans); font-weight: 700; font-size: 24px; line-height: 1.25; color: var(--m3-text-primary); }
+    .sh-sub { font-family: var(--font-sans); font-weight: 400; font-size: 15px; line-height: 1.55; color: var(--m3-text-secondary); }
+    .section-card { background: var(--m3-neutral-0); border: 0.7px solid var(--m3-steel-200); border-radius: var(--r-sm); padding: 32px 24px; }
+    .sh-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    /* ── 12 · CheckItem ── */
+    .checkitem {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-sans); font-weight: 700; font-size: 15px; color: var(--m3-text-primary);
+    }
+    .checkitem__icon { font-size: 24px; color: var(--m3-text-primary); }
+
+    /* ── 13 · AuthorCard ── */
+    .authorcard { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+    .authorcard__avatar { width: 100px; height: 100px; border-radius: var(--r-full); border: 0.5px solid var(--m3-text-primary); background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%); }
+    .authorcard__info { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .authorcard__name { font-family: var(--font-sans); font-weight: 700; font-size: 16px; color: var(--m3-text-primary); }
+    .authorcard__role { font-family: var(--font-sans); font-weight: 400; font-size: 15px; color: var(--m3-text-secondary); }
+
+    /* ── 14 · FAQItem ── */
+    .faqitem { display: flex; flex-direction: column; gap: 16px; padding: 21px 0; border-bottom: 0.5px solid var(--m3-steel-200); }
+    .faqitem:last-child { border-bottom: none; }
+    .faqitem__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .faqitem__question { font-family: var(--font-sans); font-weight: 700; font-size: 15px; line-height: 1.4; color: var(--m3-text-primary); flex: 1; }
+    .faqitem__chevron { font-size: 27px; color: var(--m3-text-primary); flex-shrink: 0; }
+    .faqitem__answer { font-family: var(--font-sans); font-weight: 400; font-size: 15px; line-height: 1.55; color: var(--m3-text-secondary); }
+
+    /* ── 15 · FAQBlock ── */
+    .faqblock { display: flex; gap: 56px; padding: 32px; background: var(--m3-neutral-0); border: 0.7px solid var(--m3-steel-200); border-radius: var(--r-sm); }
+    .faqblock--mobile { flex-direction: column; gap: 32px; max-width: 360px; }
+    .faqblock__head { flex: 0 0 280px; }
+    .faqblock--mobile .faqblock__head { flex: 0 0 auto; align-items: flex-start; text-align: left; }
+    .faqblock__list { flex: 1; display: flex; flex-direction: column; }
+    .faqblock-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+
+    /* ── 16 · ComoFunciona ── */
+    .comofunciona { background: var(--m3-neutral-100); padding: 64px 32px; display: flex; flex-direction: column; gap: 48px; align-items: center; border-radius: var(--r-sm); }
+    .comofunciona__title { font-family: var(--font-sans); font-weight: 700; font-size: 24px; color: var(--m3-text-primary); }
+    .comofunciona__steps { display: flex; gap: 0; align-items: flex-start; justify-content: center; width: 100%; max-width: 900px; }
+    .step { display: flex; flex-direction: column; align-items: center; gap: 16px; flex: 1; max-width: 248px; text-align: center; position: relative; }
+    .step__circle { width: 48px; height: 48px; border-radius: var(--r-full); background: var(--m3-text-primary); color: var(--m3-neutral-0); display: flex; align-items: center; justify-content: center; font-family: var(--font-sans); font-weight: 700; font-size: 18px; flex-shrink: 0; }
+    .step__text { font-family: var(--font-sans); font-weight: 400; font-size: 15px; line-height: 1.55; color: var(--m3-text-secondary); }
+    .step__line { flex: 1; height: 1px; background: var(--m3-text-primary); opacity: 0.15; margin-top: 24px; min-width: 48px; max-width: 120px; }
+    .step__text { font-family: var(--font-sans); font-weight: 400; font-size: 15px; line-height: 1.55; color: var(--m3-text-secondary); }
+  </style>
+  <script type="module" crossorigin src="./assets/index-B5Qt9EMX.js"></script>
+</head>
+<body>
+  <div class="kit">
+
+    <!-- ── Header ── -->
+    <header class="kit__header">
+      <div class="kit__eyebrow">Sistema de diseño · Suscripciones</div>
+      <h1 class="kit__title">SDD / Suscripciones / Landings</h1>
+      <p class="kit__intro">
+        Snapshot navegable del sistema. Color, tipografía, iconografía, bordes, radio, espaciado y componentes que sostienen el diseño de las landings de Suscripciones de El Confidencial. Source of truth de cada token: spec viva en <strong>Landings · ESTADO.md</strong>. Si hay discrepancia, gana el ESTADO.
+      </p>
+
+      <div class="kit__downloads">
+        <a class="kit__download" href="CONTEXT.md" download="CONTEXT.md">
+          <ion-icon name="download-outline"></ion-icon>
+          Descargar CONTEXT.md para tu LLM
+        </a>
+        <a class="kit__download kit__download--secondary" href="fonts.zip" download="confi-fonts.zip">
+          <ion-icon name="cloud-download-outline"></ion-icon>
+          Descargar fuentes Confi (.woff2 · 12 archivos · 358 KB)
+        </a>
+        <a class="kit__download kit__download--secondary" href="https://ionic.io/ionicons" target="_blank" rel="noopener">
+          <ion-icon name="open-outline"></ion-icon>
+          Iconos: Ionicons (variante filled)
+        </a>
+      </div>
+      <span class="kit__download-meta">
+        <strong>CONTEXT.md</strong> — punto único de entrada para que un LLM (Claude Code con MCP de Figma, ChatGPT, etc.) genere landings <code>/suscribete</code> y <code>/regala</code> fieles al sistema. Pásaselo entero antes del brief.<br>
+        <strong>Fuentes Confi</strong> — Confi Sans + Confi Serif × 6 estilos (Regular / Medium / Bold + italics). Servidas también desde <code>/fonts/*.woff2</code> con @font-face en este UI Kit.<br>
+        <strong>Ionicons</strong> — librería oficial. Solo usar variante <code>filled</code> (sin sufijo <code>-outline</code>). Set actual: checkmark-circle, briefcase, school, gift, chevron-down, play-circle.
+      </span>
+    </header>
+
+    <!-- ────────────────── FOUNDATIONS ────────────────── -->
+
+    <section class="section">
+      <h2 class="section__group-title">Foundations</h2>
+      <p class="section__group-intro">
+        Las decisiones que sostienen todo el sistema visual de las landings. Color, tipografía, iconografía, bordes, radio y espaciado.
+      </p>
+
+      <!-- 01 · Colores -->
+      <div class="block">
+        <div class="block__num">01 · Identidad · Paleta cromática Marshall 3</div>
+        <h3 class="block__title">Colores</h3>
+        <p class="block__desc">
+          Las landings consumen colores <strong>directamente de la librería Marshall 3</strong> (fileKey <code>MBaHuH8034s6Pg7BgvaJPc</code>), sin capa intermedia local. Cada propiedad apunta a un token <code>Core/*</code> o <code>Semantic/*</code>. Excepción única: brand assets externos (logo Google, logo WSJ) mantienen sus colores propios.
+        </p>
+
+        <p class="block__desc">Paleta de Marshall 3 disponible para Landings. Los <strong>destacados</strong> son los que se usan en el sistema actual; el resto está disponible si surge un caso.</p>
+
+        <div class="group-label" style="margin-bottom: 12px;">Prioritarios — en uso</div>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch__chip" style="background: #121212;"></div>
+            <div class="swatch__name">Text · Primary <strong style="color:#cc7a4b;">★</strong></div>
+            <div class="swatch__token">Semantic/Text/Primary</div>
+            <div class="swatch__hex">#121212</div>
+            <div class="swatch__use">Texto principal · h1–h5, parrafo-bold, labels de Button.</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: #737373;"></div>
+            <div class="swatch__name">Text · Secondary <strong style="color:#cc7a4b;">★</strong></div>
+            <div class="swatch__token">Semantic/Text/Secondary</div>
+            <div class="swatch__hex">#737373</div>
+            <div class="swatch__use">Color de párrafo por defecto, meta, subtítulos.</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: #ffffff;"></div>
+            <div class="swatch__name">Neutral 0 <strong style="color:#cc7a4b;">★</strong></div>
+            <div class="swatch__token">Core/Neutral/0</div>
+            <div class="swatch__hex">#ffffff</div>
+            <div class="swatch__use">Canvas, PlanCards, Button.primary.</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: #efefef;"></div>
+            <div class="swatch__name">Neutral 50 <strong style="color:#cc7a4b;">★</strong></div>
+            <div class="swatch__token">Core/Neutral/50</div>
+            <div class="swatch__hex">#efefef</div>
+            <div class="swatch__use">Background alternativo · "Cómo funciona", wrappers de cards. Conocido como "blanco mate" en el brandbook.</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: #bfc7ce;"></div>
+            <div class="swatch__name">Steel 200 <strong style="color:#cc7a4b;">★</strong></div>
+            <div class="swatch__token">Core/Steel/200</div>
+            <div class="swatch__hex">#bfc7ce</div>
+            <div class="swatch__use">Borde sutil · cards, dividers. Fondo Button.featured.</div>
+          </div>
+        </div>
+
+        <div class="group-label" style="margin: 48px 0 12px;">Paleta completa · Marshall 3 / Brandfor Light</div>
+
+        <div class="palette-row-label">Blue</div>
+        <div class="mini-grid">
+          <div class="mini"><div class="mini__chip" style="background:#65A6D2"></div><div class="mini__name">100</div><div class="mini__hex">#65A6D2</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#576466"></div><div class="mini__name">400</div><div class="mini__hex">#576466</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#399ADB"></div><div class="mini__name">450</div><div class="mini__hex">#399ADB</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#2380BE"></div><div class="mini__name">500</div><div class="mini__hex">#2380BE</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#1D4044"></div><div class="mini__name">700 · Azul claro</div><div class="mini__hex">#1D4044</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#1C282A"></div><div class="mini__name">750</div><div class="mini__hex">#1C282A</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#152E32"></div><div class="mini__name">800 · Azul medio</div><div class="mini__hex">#152E32</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#0F2124"></div><div class="mini__name">900 · Azul oscuro</div><div class="mini__hex">#0F2124</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#0A1618"></div><div class="mini__name">950</div><div class="mini__hex">#0A1618</div></div>
+        </div>
+
+        <div class="palette-row-label">Bronze</div>
+        <div class="mini-grid">
+          <div class="mini"><div class="mini__chip" style="background:#DBA281"></div><div class="mini__name">400</div><div class="mini__hex">#DBA281</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#CC7A4B"></div><div class="mini__name">700 · Ámbar</div><div class="mini__hex">#CC7A4B</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#A16946"></div><div class="mini__name">800 · Bronce</div><div class="mini__hex">#A16946</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#805134"></div><div class="mini__name">900 · Bronce oscuro</div><div class="mini__hex">#805134</div></div>
+        </div>
+
+        <div class="palette-row-label">Steel</div>
+        <div class="mini-grid">
+          <div class="mini"><div class="mini__chip" style="background:#D2D8DD"></div><div class="mini__name">150</div><div class="mini__hex">#D2D8DD</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#BFC7CE"></div><div class="mini__name">200 · Acero claro</div><div class="mini__hex">#BFC7CE</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#99A2AB"></div><div class="mini__name">400 · Acero</div><div class="mini__hex">#99A2AB</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#687476"></div><div class="mini__name">600 · Piedra</div><div class="mini__hex">#687476</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#484F54"></div><div class="mini__name">900 · Acero oscuro</div><div class="mini__hex">#484F54</div></div>
+        </div>
+
+        <div class="palette-row-label">Neutral</div>
+        <div class="mini-grid">
+          <div class="mini"><div class="mini__chip" style="background:#FFFFFF;border:0.5px solid #e2e2e2;"></div><div class="mini__name">0</div><div class="mini__hex">#FFFFFF</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#F9F9F9;border:0.5px solid #e2e2e2;"></div><div class="mini__name">25</div><div class="mini__hex">#F9F9F9</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#EFEFEF"></div><div class="mini__name">50 · Blanco mate</div><div class="mini__hex">#EFEFEF</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#E2E2E2"></div><div class="mini__name">100</div><div class="mini__hex">#E2E2E2</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#D4D4D4"></div><div class="mini__name">200</div><div class="mini__hex">#D4D4D4</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#A3A3A3"></div><div class="mini__name">300</div><div class="mini__hex">#A3A3A3</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#737373"></div><div class="mini__name">400</div><div class="mini__hex">#737373</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#404040"></div><div class="mini__name">600</div><div class="mini__hex">#404040</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#292929"></div><div class="mini__name">750</div><div class="mini__hex">#292929</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#121212"></div><div class="mini__name">900</div><div class="mini__hex">#121212</div></div>
+        </div>
+
+        <div class="palette-row-label">Red</div>
+        <div class="mini-grid">
+          <div class="mini"><div class="mini__chip" style="background:#FFA7A7"></div><div class="mini__name">600</div><div class="mini__hex">#FFA7A7</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#FF2D16"></div><div class="mini__name">700</div><div class="mini__hex">#FF2D16</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#B62828"></div><div class="mini__name">800</div><div class="mini__hex">#B62828</div></div>
+        </div>
+
+        <div class="palette-row-label">Green</div>
+        <div class="mini-grid">
+          <div class="mini"><div class="mini__chip" style="background:#4CC9A7"></div><div class="mini__name">600</div><div class="mini__hex">#4CC9A7</div></div>
+          <div class="mini"><div class="mini__chip" style="background:#06A77D"></div><div class="mini__name">700</div><div class="mini__hex">#06A77D</div></div>
+        </div>
+
+        <p style="margin-top: 24px; font-size: 12px; color: var(--m3-text-secondary);">
+          <strong style="color:#cc7a4b;">★</strong> = en uso prioritario en Landings. El resto de la paleta está disponible si surge un caso de uso.
+        </p>
+      </div>
+
+      <!-- 02 · Tipografía -->
+      <div class="block">
+        <div class="block__num">02 · Identidad · Confi Serif + Confi Sans</div>
+        <h3 class="block__title">Tipografías</h3>
+        <p class="block__desc">
+          Escala oficial fijada en frame <code>1:9868</code>. Siete niveles de texto (h1–h5 + parrafo + parrafo-bold) y tres niveles de precio (escala paralela, sólo PlanCard.PriceTag). Confi Serif Bold para titulares editoriales, Confi Sans para UI y precios. Roboto prohibido.
+        </p>
+
+        <div class="group-label">Display · Confi Serif Bold</div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">h1</div>
+            <div class="type-row__spec">48 / 52 / -2</div>
+            <div class="type-row__spec">Serif Bold</div>
+          </div>
+          <div class="type-row__sample ts-h1">Suscríbete al mejor precio en El Confidencial</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">h2</div>
+            <div class="type-row__spec">40 / 52 / -2</div>
+            <div class="type-row__spec">Serif Bold</div>
+          </div>
+          <div class="type-row__sample ts-h2">Una historia escrita a muchas manos</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">h3</div>
+            <div class="type-row__spec">32 / normal / 0</div>
+            <div class="type-row__spec">Serif Bold</div>
+          </div>
+          <div class="type-row__sample ts-h3">Suscríbete al mejor precio</div>
+        </div>
+
+        <div class="group-label">Heading · Confi Sans Bold</div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">h4</div>
+            <div class="type-row__spec">24 / normal / 0</div>
+            <div class="type-row__spec">Sans Bold</div>
+          </div>
+          <div class="type-row__sample ts-h4">Cuota anual</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">h5</div>
+            <div class="type-row__spec">20 / normal / 0</div>
+            <div class="type-row__spec">Sans Bold</div>
+          </div>
+          <div class="type-row__sample ts-h5">Cuota mensual</div>
+        </div>
+
+        <div class="group-label">Body · Confi Sans</div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">parrafo</div>
+            <div class="type-row__spec">15 / normal / 0</div>
+            <div class="type-row__spec">Sans Regular · Text/Secondary</div>
+          </div>
+          <div class="type-row__sample ts-parrafo">Elige tu plan y accede de manera ilimitada y sin permanencia.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">parrafo-bold</div>
+            <div class="type-row__spec">15 / normal / 0</div>
+            <div class="type-row__spec">Sans Bold · Text/Primary</div>
+          </div>
+          <div class="type-row__sample ts-parrafo-bold">Acceso ilimitado · Newsletters exclusivas</div>
+        </div>
+
+        <div class="group-label">Precio · Confi Serif Bold + Regular (escala paralela)</div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">price/xl</div>
+            <div class="type-row__spec">98 / 1.0</div>
+            <div class="type-row__spec">Serif Bold</div>
+          </div>
+          <div class="type-row__sample ts-price-xl">25</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">price/lg</div>
+            <div class="type-row__spec">78 / 1.0</div>
+            <div class="type-row__spec">Serif Bold</div>
+          </div>
+          <div class="type-row__sample ts-price-lg">39</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">price/unit-xl</div>
+            <div class="type-row__spec">53 / 41</div>
+            <div class="type-row__spec">Serif Bold · € en featured</div>
+          </div>
+          <div class="type-row__sample ts-price-unit-xl">€</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">price/unit-lg</div>
+            <div class="type-row__spec">42 / 41</div>
+            <div class="type-row__spec">Serif Bold · € en default/cobrand</div>
+          </div>
+          <div class="type-row__sample ts-price-unit-lg">€</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta">
+            <div class="type-row__token">price/cadence</div>
+            <div class="type-row__spec">18 / normal</div>
+            <div class="type-row__spec">Serif Regular</div>
+          </div>
+          <div class="type-row__sample ts-price-cadence">/ mes</div>
+        </div>
+      </div>
+
+      <!-- 03 · Iconografía -->
+      <div class="block">
+        <div class="block__num">03 · Tokens · Ionicons en variante filled</div>
+        <h3 class="block__title">Iconografía</h3>
+        <p class="block__desc">
+          Sistema canónico <strong>Ionicons</strong> en variante <strong>filled</strong> (sin sufijo). NO usar <code>-outline</code>. Si un icono no existe en Ionicons, se crea con el estilo filled. Color por defecto Marshall 3 / Semantic/Text/Primary.
+        </p>
+
+        <div class="icon-sizes">
+          <div class="icon-size">
+            <ion-icon name="checkmark-circle" size="sm"></ion-icon>
+            <div class="icon-size__label">icon/sm</div>
+            <div class="icon-size__spec">20px · CheckItem</div>
+          </div>
+          <div class="icon-size">
+            <ion-icon name="briefcase" size="md"></ion-icon>
+            <div class="icon-size__label">icon/md</div>
+            <div class="icon-size__spec">24px · IconLabelRow, FAQ chevron</div>
+          </div>
+        </div>
+
+        <div class="icon-grid">
+          <div class="icon-cell">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <div class="icon-cell__label">Acceso ilimitado</div>
+            <div class="icon-cell__token">checkmark-circle</div>
+          </div>
+          <div class="icon-cell">
+            <ion-icon name="briefcase"></ion-icon>
+            <div class="icon-cell__label">Empresas</div>
+            <div class="icon-cell__token">briefcase</div>
+          </div>
+          <div class="icon-cell">
+            <ion-icon name="school"></ion-icon>
+            <div class="icon-cell__label">Estudiantes</div>
+            <div class="icon-cell__token">school</div>
+          </div>
+          <div class="icon-cell">
+            <ion-icon name="gift"></ion-icon>
+            <div class="icon-cell__label">Regalo</div>
+            <div class="icon-cell__token">gift</div>
+          </div>
+          <div class="icon-cell">
+            <ion-icon name="chevron-down"></ion-icon>
+            <div class="icon-cell__label">Desplegar FAQ</div>
+            <div class="icon-cell__token">chevron-down</div>
+          </div>
+          <div class="icon-cell">
+            <ion-icon name="logo-google"></ion-icon>
+            <div class="icon-cell__label">Google sign-in</div>
+            <div class="icon-cell__token">logo-google</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 · Bordes -->
+      <div class="block">
+        <div class="block__num">04 · Foundations · Líneas de borde</div>
+        <h3 class="block__title">Líneas de borde</h3>
+        <p class="block__desc">
+          Grosor único <strong>0.7px</strong> en todo el sistema. Trazo fino sobre canvas claro, sin sombra, sin endurecer la composición. Lo que diferencia un borde de otro es el color, no el grosor.
+        </p>
+
+        <div class="group-label">Grosor único</div>
+        <div class="border-row">
+          <div>
+            <div class="type-row__token">Default</div>
+            <div class="type-row__spec">0.7px</div>
+          </div>
+          <div class="border-sample border-sample--default"></div>
+          <div class="type-row__spec">PlanCard, dividers, oauth border, inputs, separadores entre items.</div>
+        </div>
+        <div class="border-row">
+          <div>
+            <div class="type-row__token">Strong</div>
+            <div class="type-row__spec">0.7px</div>
+          </div>
+          <div class="border-sample border-sample--strong"></div>
+          <div class="type-row__spec">Border de Button.primary y Button.featured.</div>
+        </div>
+
+        <div class="group-label">Color</div>
+        <div class="border-row">
+          <div>
+            <div class="type-row__token">Subtle</div>
+            <div class="type-row__spec">Marshall 3 / Core/Steel/200</div>
+          </div>
+          <div></div>
+          <div class="border-color">
+            <div class="border-color__chip" style="background: #bfc7ce;"></div>
+            <div class="border-color__info"><strong>#bfc7ce</strong>Cards, dividers, oauth.</div>
+          </div>
+        </div>
+        <div class="border-row">
+          <div>
+            <div class="type-row__token">Strong</div>
+            <div class="type-row__spec">Marshall 3 / Semantic/Text/Primary</div>
+          </div>
+          <div></div>
+          <div class="border-color">
+            <div class="border-color__chip" style="background: #121212;"></div>
+            <div class="border-color__info"><strong>#121212</strong>Button.primary, Button.featured.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 · Radius -->
+      <div class="block">
+        <div class="block__num">05 · Foundations · Esquinas redondeadas</div>
+        <h3 class="block__title">Radius</h3>
+        <p class="block__desc">
+          Cuatro niveles. <code>radius/sm</code> (2px) es el default — la mayoría de cards, inputs y CTAs. Sólo se usa más grande cuando lo requiere la jerarquía.
+        </p>
+        <div class="radius-grid">
+          <div class="radius-cell">
+            <div class="radius-cell__shape radius-cell__shape--sm"></div>
+            <div>
+              <div class="radius-cell__name">radius/sm</div>
+              <div class="radius-cell__value">2px · default</div>
+            </div>
+            <div class="radius-cell__use">PlanCard, Button (3 variants), FAQ items, inputs.</div>
+          </div>
+          <div class="radius-cell">
+            <div class="radius-cell__shape radius-cell__shape--md"></div>
+            <div>
+              <div class="radius-cell__name">radius/md</div>
+              <div class="radius-cell__value">4px</div>
+            </div>
+            <div class="radius-cell__use">Casos puntuales con un toque más redondeado.</div>
+          </div>
+          <div class="radius-cell">
+            <div class="radius-cell__shape radius-cell__shape--lg"></div>
+            <div>
+              <div class="radius-cell__name">radius/lg</div>
+              <div class="radius-cell__value">8px</div>
+            </div>
+            <div class="radius-cell__use">Cards de "Otras opciones", contenedores destacados.</div>
+          </div>
+          <div class="radius-cell">
+            <div class="radius-cell__shape radius-cell__shape--full"></div>
+            <div>
+              <div class="radius-cell__name">radius/full</div>
+              <div class="radius-cell__value">999px</div>
+            </div>
+            <div class="radius-cell__use">SaleBadge, pills, elementos circulares.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 · Spacing -->
+      <div class="block">
+        <div class="block__num">06 · Foundations · Sistema de espaciado</div>
+        <h3 class="block__title">Spacing</h3>
+        <p class="block__desc">
+          Naming directo: el número del token coincide con su valor en píxeles (<code>spacing16</code> = 16px, <code>spacing64</code> = 64px). Base 4 implícita.
+        </p>
+        <div class="spacing-row">
+          <div class="spacing-row__token">spacing8</div>
+          <div class="spacing-row__bar-container"><div class="spacing-row__bar" style="width: 8px;"></div></div>
+          <div class="spacing-row__value">8px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-row__token">spacing12</div>
+          <div class="spacing-row__bar-container"><div class="spacing-row__bar" style="width: 12px;"></div></div>
+          <div class="spacing-row__value">12px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-row__token">spacing16</div>
+          <div class="spacing-row__bar-container"><div class="spacing-row__bar" style="width: 16px;"></div></div>
+          <div class="spacing-row__value">16px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-row__token">spacing20</div>
+          <div class="spacing-row__bar-container"><div class="spacing-row__bar" style="width: 20px;"></div></div>
+          <div class="spacing-row__value">20px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-row__token">spacing24</div>
+          <div class="spacing-row__bar-container"><div class="spacing-row__bar" style="width: 24px;"></div></div>
+          <div class="spacing-row__value">24px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-row__token">spacing32</div>
+          <div class="spacing-row__bar-container"><div class="spacing-row__bar" style="width: 32px;"></div></div>
+          <div class="spacing-row__value">32px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-row__token">spacing40</div>
+          <div class="spacing-row__bar-container"><div class="spacing-row__bar" style="width: 40px;"></div></div>
+          <div class="spacing-row__value">40px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-row__token">spacing48</div>
+          <div class="spacing-row__bar-container"><div class="spacing-row__bar" style="width: 48px;"></div></div>
+          <div class="spacing-row__value">48px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-row__token">spacing64</div>
+          <div class="spacing-row__bar-container"><div class="spacing-row__bar" style="width: 64px;"></div></div>
+          <div class="spacing-row__value">64px</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────── COMPONENTES ────────────────── -->
+
+    <section class="section">
+      <h2 class="section__group-title">Componentes</h2>
+      <p class="section__group-intro">
+        Piezas reutilizables construidas sobre las foundations. Tarjetas de plan, botones y badges que arman la landing.
+      </p>
+
+      <!-- 07 · Cards (PlanCard + PlanCardCompact) -->
+      <div class="block">
+        <div class="block__num">07 · Componentes · Tipos de card</div>
+        <h3 class="block__title">Cards</h3>
+        <p class="block__desc">
+          Dos tipos de card para presentar planes y ofertas. <strong>PlanCard</strong> centrada, precio gigante, una pieza por landing principal o mono-oferta. <strong>PlanCardCompact</strong> left-aligned, denso, cuando hay 3+ ofertas paralelas (períodos en /regala, Black Friday multi-precio, oferta especial). Comparten Button y tokens de bg/border/radius.
+        </p>
+
+        <h4 class="card-subhead">PlanCard</h4>
+        <p class="block__desc">
+          Tres variants. Sólo un <code>featured</code> por landing.
+        </p>
+
+        <div class="plancard-grid">
+          <div class="plancard-wrap">
+            <div class="variant-label">variant=destacada · slot=texto</div>
+            <div class="plancard plancard--destacada">
+              <div class="plancard__title">Cuota anual</div>
+              <div class="pricetag">
+                <div class="pricetag__num">25</div>
+                <div class="pricetag__unit">
+                  <div class="pricetag__currency">€</div>
+                  <div class="pricetag__cadence">/ mes</div>
+                </div>
+              </div>
+              <div class="saletext">Ahorras un 40%</div>
+              <div class="plancard__divider"></div>
+              <button class="btn btn--featured btn--block">Quiero suscribirme</button>
+            </div>
+          </div>
+
+          <div class="plancard-wrap">
+            <div class="variant-label">variant=estandar · slot=texto</div>
+            <div class="plancard plancard--estandar">
+              <div class="plancard__title">Cuota mensual</div>
+              <div class="pricetag">
+                <div class="pricetag__num">1</div>
+                <div class="pricetag__unit">
+                  <div class="pricetag__currency">€</div>
+                  <div class="pricetag__cadence">/ mes</div>
+                </div>
+              </div>
+              <div class="saletext saletext--meta">Sin permanencia</div>
+              <div class="plancard__divider"></div>
+              <button class="btn btn--primary btn--block">Quiero esta oferta</button>
+            </div>
+          </div>
+
+          <div class="plancard-wrap">
+            <div class="variant-label">variant=estandar · slot=logo</div>
+            <div class="plancard plancard--estandar">
+              <div class="plancard__cobrand">El Confidencial</div>
+              <div class="plancard__cobrand-sub">The Wall Street Journal</div>
+              <div class="pricetag">
+                <div class="pricetag__num">39</div>
+                <div class="pricetag__unit">
+                  <div class="pricetag__currency">€</div>
+                  <div class="pricetag__cadence">/ mes</div>
+                </div>
+              </div>
+              <div class="saletext saletext--meta">Sin permanencia</div>
+              <div class="plancard__divider"></div>
+              <button class="btn btn--primary btn--block">Quiero esta oferta</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pending-grid">
+          <div class="pending-cell">
+            <strong>Background</strong>Marshall 3 / Core/Neutral/0 (#fff)
+          </div>
+          <div class="pending-cell">
+            <strong>Border</strong>0.7px Marshall 3 / Core/Steel/200 (#bfc7ce)
+          </div>
+          <div class="pending-cell">
+            <strong>Radius</strong>radius/sm (2px)
+          </div>
+          <div class="pending-cell">
+            <strong>Padding interno</strong>spacing24 (24) mobile / spacing32 (32) desktop
+          </div>
+          <div class="pending-cell">
+            <strong>Divider antes del CTA</strong>0.7px Marshall 3 / Core/Steel/200 · 100%
+          </div>
+          <div class="pending-cell">
+            <strong>Title typo</strong>h5 (20) estandar · h4 (24) destacada
+          </div>
+          <div class="pending-cell">
+            <strong>Slot superior</strong>texto (h4/h5) o logo (composite cobrand). Logo sólo en estandar
+          </div>
+        </div>
+
+        <h4 class="card-subhead">PlanCardCompact</h4>
+        <p class="block__desc">
+          Variante compacta — layout left-aligned, precio combinado en una línea, mayor densidad. Property <code>tamaño</code>: <code>grande</code> (Button.featured) · <code>pequeña</code> (Button.primary). <em>Antes llamada GiftCard, renombrada para uso transversal en /regala, BF, oferta especial.</em>
+        </p>
+
+        <div class="plancard-compact-grid">
+          <div class="plancard-wrap">
+            <div class="variant-label">tamaño=grande</div>
+            <div class="plancard-compact plancard-compact--grande">
+              <div class="plancard-compact__title">Cuota anual</div>
+              <div class="plancard-compact__price"><span>14,99€</span><span class="plancard-compact__price-cadence">/ mes</span></div>
+              <div class="plancard-compact__sub">Acceso ilimitado a todo el contenido de El Confidencial</div>
+              <button class="plancard-compact__btn">Quiero suscribirme</button>
+            </div>
+          </div>
+
+          <div class="plancard-wrap">
+            <div class="variant-label">tamaño=pequeña</div>
+            <div class="plancard-compact plancard-compact--pequeña">
+              <div class="plancard-compact__title">Cuota anual</div>
+              <div class="plancard-compact__price"><span>14,99€</span><span class="plancard-compact__price-cadence">/ mes</span></div>
+              <div class="plancard-compact__sub">Acceso ilimitado a todo el contenido de El Confidencial</div>
+              <button class="plancard-compact__btn">Quiero esta oferta</button>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="card-subhead">PlanCardRadio</h4>
+        <p class="block__desc">
+          Card seleccionable en grupo — radio button a la izquierda, precio tachado + precio actual a la derecha, badge "Ahorras X%" en esquina inferior-derecha. Pensada para landing de <strong>oferta especial multi-opción</strong> donde el usuario elige entre varios planes con un único CTA "Continuar" al final. Property <code>estado</code>: <code>marcada</code> (border 4px Steel/200, radio filled) · <code>desmarcada</code> (border 1px Steel/200, radio vacío gris). Solo una marcada por grupo.
+        </p>
+
+        <div class="plancard-radio-grid">
+          <div class="plancard-wrap" style="width:100%;">
+            <div class="variant-label">estado=marcada</div>
+            <div class="plancard-radio plancard-radio--marcada">
+              <div class="plancard-radio__dot"><div class="plancard-radio__dot-inner"></div></div>
+              <div class="plancard-radio__body">
+                <div class="plancard-radio__top">
+                  <div class="plancard-radio__row">
+                    <span class="plancard-radio__title">Suscríbete 6 meses</span>
+                    <div class="plancard-radio__prices">
+                      <span class="plancard-radio__price-strike">3€</span>
+                      <span class="plancard-radio__price">0,5€/mes</span>
+                    </div>
+                  </div>
+                  <div class="plancard-radio__meta-bold">Pago único de 3 euros</div>
+                </div>
+                <div class="plancard-radio__meta">Renovación 5 euros al mes para toda la vida</div>
+              </div>
+              <div class="plancard-radio__badge">Ahorras un 20%</div>
+            </div>
+          </div>
+
+          <div class="plancard-wrap" style="width:100%;">
+            <div class="variant-label">estado=desmarcada</div>
+            <div class="plancard-radio plancard-radio--desmarcada">
+              <div class="plancard-radio__dot"><div class="plancard-radio__dot-inner"></div></div>
+              <div class="plancard-radio__body">
+                <div class="plancard-radio__top">
+                  <div class="plancard-radio__row">
+                    <span class="plancard-radio__title">Suscríbete 1 año</span>
+                    <div class="plancard-radio__prices">
+                      <span class="plancard-radio__price-strike">39€</span>
+                      <span class="plancard-radio__price">29€/año</span>
+                    </div>
+                  </div>
+                  <div class="plancard-radio__meta-bold">Pago único de 29 euros</div>
+                </div>
+                <div class="plancard-radio__meta">Renuevas a 39€ el siguiente año*</div>
+              </div>
+              <div class="plancard-radio__badge">Ahorras un 20%</div>
+            </div>
+          </div>
+        </div>
+
+        <h5 style="font-family:var(--font-sans);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--m3-text-secondary);margin-top:48px;margin-bottom:16px;">Versión mobile (breakpoint=mobile)</h5>
+        <p class="block__desc">
+          Layout vertical — badge ARRIBA pegado al card (no en esquina). Border marcada 3px (no 4px). Border desmarcada 1px Steel/150 (más claro). Tipografía reducida: title 18 (no 22) · price 24 (no 28) · meta 13 (no 14). Title omite el prefix "Suscríbete".
+        </p>
+
+        <div class="plancard-radio-mobile-grid">
+          <div class="plancard-wrap" style="width:343px;">
+            <div class="variant-label">estado=marcada · breakpoint=mobile</div>
+            <div class="plancard-radio plancard-radio--mobile plancard-radio--marcada">
+              <div class="plancard-radio__badge">Ahorras un 20%</div>
+              <div class="plancard-radio__inner">
+                <div class="plancard-radio__dot"><div class="plancard-radio__dot-inner"></div></div>
+                <div class="plancard-radio__body">
+                  <div class="plancard-radio__top">
+                    <div class="plancard-radio__row">
+                      <span class="plancard-radio__title">6 meses</span>
+                      <div class="plancard-radio__prices">
+                        <span class="plancard-radio__price-strike">3€</span>
+                        <span class="plancard-radio__price">0,5€/mes</span>
+                      </div>
+                    </div>
+                    <div class="plancard-radio__meta-bold">Pago único de 3 euros</div>
+                  </div>
+                  <div class="plancard-radio__meta">Renovación 5 euros al mes para toda la vida</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="plancard-wrap" style="width:343px;">
+            <div class="variant-label">estado=desmarcada · breakpoint=mobile</div>
+            <div class="plancard-radio plancard-radio--mobile plancard-radio--desmarcada">
+              <div class="plancard-radio__badge">Ahorras un 20%</div>
+              <div class="plancard-radio__inner">
+                <div class="plancard-radio__dot"><div class="plancard-radio__dot-inner"></div></div>
+                <div class="plancard-radio__body">
+                  <div class="plancard-radio__top">
+                    <div class="plancard-radio__row">
+                      <span class="plancard-radio__title">1 año</span>
+                      <div class="plancard-radio__prices">
+                        <span class="plancard-radio__price-strike">39€</span>
+                        <span class="plancard-radio__price">29€/año</span>
+                      </div>
+                    </div>
+                    <div class="plancard-radio__meta-bold">Pago único de 29 euros</div>
+                  </div>
+                  <div class="plancard-radio__meta">Renuevas a 39€ el siguiente año*</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pending-grid" style="margin-top:24px;">
+          <div class="pending-cell"><strong>Property estado</strong>marcada / desmarcada — solo una marcada por grupo</div>
+          <div class="pending-cell"><strong>Property breakpoint</strong>desktop / mobile — layout cambia (badge esquina ↔ arriba)</div>
+          <div class="pending-cell"><strong>Border marcada</strong>desktop 4px · mobile 3px (Steel/200)</div>
+          <div class="pending-cell"><strong>Border desmarcada</strong>desktop 1px Steel/200 · mobile 1px Steel/150 (más claro)</div>
+          <div class="pending-cell"><strong>Tipografía</strong>desktop 22/28 · mobile 18/24 (tokens fuera de la escala oficial — §15.11)</div>
+          <div class="pending-cell"><strong>Component Set Figma</strong>`140:1317` con 4 variants en página 🧩 Components</div>
+        </div>
+      </div>
+
+      <!-- 08 · Button -->
+      <div class="block">
+        <div class="block__num">08 · Componentes · Botones</div>
+        <h3 class="block__title">Button</h3>
+        <p class="block__desc">
+          Dos variants. Property <code>variant</code>: <code>primary</code> (outlined) | <code>featured</code> (filled gris). Boolean property <code>icon</code> para añadir un Ionicon antes del label.
+        </p>
+
+        <div class="btn-row">
+          <div class="btn-row__item">
+            <div class="btn-row__label">Botón principal</div>
+            <button class="btn btn--featured">Quiero suscribirme</button>
+            <div class="btn-row__token">variant=featured · bg Steel/200 · sin border · label Sans Medium 15</div>
+          </div>
+          <div class="btn-row__item">
+            <div class="btn-row__label">Botón secundario</div>
+            <button class="btn btn--primary">Quiero esta oferta</button>
+            <div class="btn-row__token">variant=primary · bg Neutral/0 · border 0.7px Text/Primary · label Sans Regular 18</div>
+          </div>
+          <div class="btn-row__item">
+            <div class="btn-row__label">Botón con icono</div>
+            <button class="btn btn--primary"><ion-icon name="briefcase"></ion-icon><span>Suscripciones para empresas</span></button>
+            <div class="btn-row__token">variant=primary · icon=true · slot a la izquierda del label</div>
+          </div>
+        </div>
+
+        <div class="pending-grid">
+          <div class="pending-cell">
+            <strong>Padding</strong>14×24px <em>(pendiente alinear con escala spacing)</em>
+          </div>
+          <div class="pending-cell">
+            <strong>Radius</strong>radius/sm (2px)
+          </div>
+          <div class="pending-cell">
+            <strong>Gap interno (icon ↔ label)</strong>spacing8 (8)
+          </div>
+          <div class="pending-cell">
+            <strong>Label typography</strong>parrafo · Confi Sans Regular 15
+          </div>
+          <div class="pending-cell">
+            <strong>Hover/active</strong>Pendiente de definir
+          </div>
+          <div class="pending-cell">
+            <strong>Regla</strong>Sólo un featured por PlanCard group. oauth sólo en arquetipo Suscríbete (3 planes).
+          </div>
+        </div>
+      </div>
+
+      <!-- 09 · SaleText -->
+      <div class="block">
+        <div class="block__num">09 · Componentes · Texto de oferta</div>
+        <h3 class="block__title">SaleText</h3>
+        <p class="block__desc">
+          Texto plano (sin pill, sin fondo, sin bordes) que destaca un mensaje de plan dentro del PlanCard. Dos modos según peso visual: <code>destacado</code> en negro bold para descuentos importantes, <code>meta</code> en gris regular para condiciones secundarias.
+        </p>
+
+        <div class="badge-row">
+          <div class="badge-cell">
+            <div class="btn-row__label">destacado</div>
+            <div class="saletext">Ahorras un 40%</div>
+            <div class="btn-row__token">parrafo-bold · Text/Primary · sin fondo, sin border</div>
+          </div>
+          <div class="badge-cell">
+            <div class="btn-row__label">meta</div>
+            <div class="saletext saletext--meta">Sin permanencia</div>
+            <div class="btn-row__token">parrafo · Text/Secondary · sin fondo, sin border</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!-- 10 · SectionHeader -->
+      <div class="block">
+        <div class="block__num">10 · Componentes · Título de sección</div>
+        <h3 class="block__title">SectionHeader</h3>
+        <p class="block__desc">
+          Bloque título + subtítulo (opcional). Patrón reutilizable para hero de landing y headings de sección. 2 properties: <code>tamaño</code> (hero h3 / seccion h4) · <code>subtitulo</code> (con / sin).
+        </p>
+
+        <div class="sh-grid">
+          <div class="plancard-wrap">
+            <div class="variant-label">tamaño=hero</div>
+            <div class="section-card">
+              <div class="sectionheader">
+                <div class="sh-h3">Suscríbete al mejor precio</div>
+                <div class="sh-sub">Elige tu plan y accede de manera ilimitada y sin permanencia</div>
+              </div>
+            </div>
+          </div>
+          <div class="plancard-wrap">
+            <div class="variant-label">tamaño=seccion</div>
+            <div class="section-card">
+              <div class="sectionheader">
+                <div class="sh-h4">Beneficios de la suscripción</div>
+                <div class="sh-sub">Suscríbete y accede a todo el contenido en web y app</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:48px;background:var(--m3-neutral-100);padding:48px 32px;border-radius:3px;">
+          <div class="block__num" style="margin-bottom:32px;text-align:center;">Casos de uso por breakpoint</div>
+          <div style="display:flex;gap:32px;align-items:flex-end;justify-content:center;flex-wrap:wrap;">
+            <div class="plancard-wrap" style="display:flex;flex-direction:column;align-items:center;">
+              <div style="background:#fff;border:0.5px solid var(--m3-steel-200);border-radius:6px;width:600px;aspect-ratio:16/10;display:flex;align-items:flex-start;justify-content:center;padding:48px 64px;">
+                <div class="sectionheader">
+                  <div class="sh-h3" style="font-size:28px;">Suscríbete al mejor precio</div>
+                  <div class="sh-sub">Elige tu plan y accede de manera ilimitada y sin permanencia</div>
+                </div>
+              </div>
+              <div class="variant-label" style="margin-top:12px;">desktop · 1440×900</div>
+            </div>
+            <div class="plancard-wrap" style="display:flex;flex-direction:column;align-items:center;">
+              <div style="background:#fff;border:0.5px solid var(--m3-steel-200);border-radius:8px;width:280px;aspect-ratio:3/4;display:flex;align-items:flex-start;justify-content:center;padding:36px 28px;">
+                <div class="sectionheader">
+                  <div class="sh-h3" style="font-size:22px;">Suscríbete al mejor precio</div>
+                  <div class="sh-sub" style="font-size:14px;">Elige tu plan sin permanencia</div>
+                </div>
+              </div>
+              <div class="variant-label" style="margin-top:12px;">tablet · 768×1024</div>
+            </div>
+            <div class="plancard-wrap" style="display:flex;flex-direction:column;align-items:center;">
+              <div style="background:#fff;border:0.5px solid var(--m3-steel-200);border-radius:24px;width:160px;aspect-ratio:9/19;display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;">
+                <div class="sectionheader">
+                  <div class="sh-h3" style="font-size:18px;">Suscríbete</div>
+                  <div class="sh-sub" style="font-size:12px;">Sin permanencia</div>
+                </div>
+              </div>
+              <div class="variant-label" style="margin-top:12px;">mobile · 375×812</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 · CheckItem -->
+      <div class="block">
+        <div class="block__num">11 · Primitivos · Item de checklist</div>
+        <h3 class="block__title">CheckItem</h3>
+        <p class="block__desc">
+          Icon checkmark-circle filled (24×24, Marshall 3 / Semantic/Text/Primary) + label parrafo-bold (Confi Sans Bold 15). Gap 8 (spacing8). Reutilizable en BeneficiosList, CheckList interior de PlanCardCompact, etc.
+        </p>
+        <div class="badge-row">
+          <div class="checkitem"><ion-icon name="checkmark-circle" class="checkitem__icon"></ion-icon><span>Acceso ilimitado</span></div>
+          <div class="checkitem"><ion-icon name="checkmark-circle" class="checkitem__icon"></ion-icon><span>Newsletters exclusivas</span></div>
+          <div class="checkitem"><ion-icon name="checkmark-circle" class="checkitem__icon"></ion-icon><span>Eventos presenciales</span></div>
+        </div>
+      </div>
+
+      <!-- 12 · IconCircle + BenefitItem -->
+      <div class="block">
+        <div class="block__num">12 · Componentes · Beneficio con icono en círculo</div>
+        <h3 class="block__title">BenefitItem · IconCircle</h3>
+        <p class="block__desc">
+          Patrón nuevo de beneficio: <strong>IconCircle</strong> (52×52 círculo gris Neutral/50 con icono 24×24 dentro, <em>icono swappable vía INSTANCE_SWAP property</em>) + label TEXT. Pensado para BeneficiosList de oferta especial donde se quiere más presencia visual que el CheckItem inline.
+        </p>
+
+        <h4 class="card-subhead">IconCircle (`164:2112`)</h4>
+        <p class="block__desc">
+          Round container 52×52. Background <code>Core/Neutral/50</code> · padding 14 · icon nested 24×24 default <code>checkmark-circle</code>. Swappable a cualquier variant del Icon set <code>54:1763</code>.
+        </p>
+        <div style="background: var(--m3-neutral-50); padding: 32px; border-radius: 3px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; width: fit-content;">
+          <div class="icon-circle"><ion-icon name="checkmark-circle"></ion-icon></div>
+          <div class="icon-circle"><ion-icon name="briefcase"></ion-icon></div>
+          <div class="icon-circle"><ion-icon name="school"></ion-icon></div>
+          <div class="icon-circle"><ion-icon name="gift"></ion-icon></div>
+          <div class="icon-circle"><ion-icon name="play-circle"></ion-icon></div>
+        </div>
+
+        <h4 class="card-subhead">BenefitItem (`164:2116`)</h4>
+        <p class="block__desc">
+          Row horizontal IconCircle + Label. Label es property TEXT, icono se swappea desde la IconCircle nested. Gap 12 (Spacing 12px).
+        </p>
+        <div style="background: var(--m3-neutral-50); padding: 32px; border-radius: 3px; display: flex; flex-direction: column; gap: 16px; width: fit-content; min-width: 380px;">
+          <div class="benefit-item">
+            <div class="icon-circle"><ion-icon name="checkmark-circle"></ion-icon></div>
+            <span class="benefit-item__label">Acceso ilimitado a todo el contenido</span>
+          </div>
+          <div class="benefit-item">
+            <div class="icon-circle"><ion-icon name="briefcase"></ion-icon></div>
+            <span class="benefit-item__label">Newsletters exclusivas</span>
+          </div>
+          <div class="benefit-item">
+            <div class="icon-circle"><ion-icon name="school"></ion-icon></div>
+            <span class="benefit-item__label">Eventos presenciales</span>
+          </div>
+          <div class="benefit-item">
+            <div class="icon-circle"><ion-icon name="gift"></ion-icon></div>
+            <span class="benefit-item__label">Regalo de bienvenida</span>
+          </div>
+        </div>
+
+        <div class="pending-grid" style="margin-top:24px;">
+          <div class="pending-cell"><strong>IconCircle bg</strong>Core/Neutral/50 (#efefef)</div>
+          <div class="pending-cell"><strong>Tamaño</strong>52×52 · padding 14 · icon 24×24</div>
+          <div class="pending-cell"><strong>Radius</strong>26 (círculo perfecto)</div>
+          <div class="pending-cell"><strong>Property Icon</strong>INSTANCE_SWAP → 6 variants del Icon set</div>
+          <div class="pending-cell"><strong>BenefitItem gap</strong>Spacing 12px</div>
+          <div class="pending-cell"><strong>Property Label</strong>TEXT editable como property</div>
+        </div>
+      </div>
+
+      <!-- 13 · BenefitsSection -->
+      <div class="block">
+        <div class="block__num">13 · Componentes · Sección "¿Qué incluye una suscripción?"</div>
+        <h3 class="block__title">BenefitsSection</h3>
+        <p class="block__desc">
+          Sección completa de beneficios para landing /suscribete: SectionHeader + grid de 6 BenefitItem verticales (icon arriba + title + body centrados). 3 variants por <code>breakpoint</code>: desktop (3×2 · title 40) · tablet (2×3 · title 32) · mobile (1×6 · title 24). Cada item usa el IconCircle grande (72×72) con Icon swappable. Figma set <code>180:2455</code>.
+        </p>
+
+        <h4 class="card-subhead">breakpoint=desktop</h4>
+        <div class="bs-preview-wrap" style="background: var(--m3-neutral-50); padding: 32px; border-radius: 3px; overflow: auto;">
+          <div class="benefits-section benefits-section--desktop">
+            <div class="benefits-section__header">
+              <h2 class="benefits-section__title">¿Qué incluye una suscripción?</h2>
+              <p class="benefits-section__sub">Lorem ipsum dolor sit aemet cnsectetur adipiscin lorem ipsum dolor sit aemet consectetur</p>
+            </div>
+            <div class="benefits-grid benefits-grid--3x2">
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="checkmark-circle"></ion-icon></div>
+                <div class="benefit-vertical__title">Acceso ilimitado</div>
+                <div class="benefit-vertical__body">Podrás leer cualquier artículo publicado en El Confidencial, sin límite de artículos al mes.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="briefcase"></ion-icon></div>
+                <div class="benefit-vertical__title">Newsletters</div>
+                <div class="benefit-vertical__body">No te pierdas nada de la actualidad recibiendo estas newsletters exclusivas para suscriptores.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="school"></ion-icon></div>
+                <div class="benefit-vertical__title">Exclusivas</div>
+                <div class="benefit-vertical__body">Todas las noticias exclusivas que van a marcar la agenda política y empresarial.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="gift"></ion-icon></div>
+                <div class="benefit-vertical__title">Columnas y análisis de opinión</div>
+                <div class="benefit-vertical__body">Descubre las perspectivas de nuestros autores más relevantes.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="play-circle"></ion-icon></div>
+                <div class="benefit-vertical__title">Reportajes y formatos especiales</div>
+                <div class="benefit-vertical__body">No te pierdas nada de la actualidad recibiendo estas exclusivas para suscriptores.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="checkmark-circle"></ion-icon></div>
+                <div class="benefit-vertical__title">Eventos para suscriptores</div>
+                <div class="benefit-vertical__body">Todas las noticias exclusivas que van a marcar la agenda política y empresarial.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="card-subhead">breakpoint=tablet</h4>
+        <div class="bs-preview-wrap" style="background: var(--m3-neutral-50); padding: 32px; border-radius: 3px;">
+          <div class="benefits-section benefits-section--tablet">
+            <h2 class="benefits-section__title">¿Qué incluye una<br>suscripción?</h2>
+            <div class="benefits-grid benefits-grid--2x3">
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="checkmark-circle"></ion-icon></div>
+                <div class="benefit-vertical__title">Acceso ilimitado</div>
+                <div class="benefit-vertical__body">Podrás leer cualquier artículo publicado en El Confidencial, sin límite de artículos al mes.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="briefcase"></ion-icon></div>
+                <div class="benefit-vertical__title">Newsletters</div>
+                <div class="benefit-vertical__body">No te pierdas nada de la actualidad recibiendo estas newsletters exclusivas para suscriptores.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="school"></ion-icon></div>
+                <div class="benefit-vertical__title">Exclusivas</div>
+                <div class="benefit-vertical__body">Todas las noticias exclusivas que van a marcar la agenda política y empresarial.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="gift"></ion-icon></div>
+                <div class="benefit-vertical__title">Columnas y análisis de opinión</div>
+                <div class="benefit-vertical__body">Descubre las perspectivas de nuestros autores más relevantes.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="play-circle"></ion-icon></div>
+                <div class="benefit-vertical__title">Reportajes y formatos especiales</div>
+                <div class="benefit-vertical__body">No te pierdas nada de la actualidad recibiendo estas exclusivas para suscriptores.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="checkmark-circle"></ion-icon></div>
+                <div class="benefit-vertical__title">Eventos para suscriptores</div>
+                <div class="benefit-vertical__body">Todas las noticias exclusivas que van a marcar la agenda política y empresarial.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="card-subhead">breakpoint=mobile</h4>
+        <div class="bs-preview-wrap" style="background: var(--m3-neutral-50); padding: 32px; border-radius: 3px; display: flex; justify-content: flex-start;">
+          <div class="benefits-section benefits-section--mobile">
+            <h2 class="benefits-section__title">¿Qué incluye una<br>suscripción?</h2>
+            <div class="benefits-grid benefits-grid--stack">
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="checkmark-circle"></ion-icon></div>
+                <div class="benefit-vertical__title">Acceso ilimitado</div>
+                <div class="benefit-vertical__body">Podrás leer cualquier artículo publicado en El Confidencial, sin límite de artículos al mes.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="briefcase"></ion-icon></div>
+                <div class="benefit-vertical__title">Newsletters</div>
+                <div class="benefit-vertical__body">No te pierdas nada de la actualidad recibiendo estas newsletters exclusivas para suscriptores.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="school"></ion-icon></div>
+                <div class="benefit-vertical__title">Exclusivas</div>
+                <div class="benefit-vertical__body">Todas las noticias exclusivas que van a marcar la agenda política y empresarial.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="gift"></ion-icon></div>
+                <div class="benefit-vertical__title">Columnas y análisis de opinión</div>
+                <div class="benefit-vertical__body">Descubre las perspectivas de nuestros autores más relevantes.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="play-circle"></ion-icon></div>
+                <div class="benefit-vertical__title">Reportajes y formatos especiales</div>
+                <div class="benefit-vertical__body">No te pierdas nada de la actualidad recibiendo estas exclusivas para suscriptores.</div>
+              </div>
+              <div class="benefit-vertical">
+                <div class="icon-circle icon-circle--lg"><ion-icon name="checkmark-circle"></ion-icon></div>
+                <div class="benefit-vertical__title">Eventos para suscriptores</div>
+                <div class="benefit-vertical__body">Todas las noticias exclusivas que van a marcar la agenda política y empresarial.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pending-grid" style="margin-top:24px;">
+          <div class="pending-cell"><strong>Property breakpoint</strong>desktop / tablet / mobile</div>
+          <div class="pending-cell"><strong>Title</strong>Confi Serif Bold · desktop 40 · tablet 32 · mobile 24</div>
+          <div class="pending-cell"><strong>Grid</strong>3×2 (desktop · gap 24) · 2×3 (tablet · gap 42) · 1×6 stack (mobile · gap 42)</div>
+          <div class="pending-cell"><strong>IconCircle dentro</strong>72×72 · border 1.5px Semantic/Border/Default · icon 36×36</div>
+          <div class="pending-cell"><strong>Item vertical</strong>icon arriba · title 18 Bold · body 15 Regular line-height 26 · alineación center · gap 16</div>
+          <div class="pending-cell"><strong>Item width</strong>306px fijo (los 3 breakpoints)</div>
+          <div class="pending-cell"><strong>Section gap</strong>Spacing 40px entre title y grid</div>
+          <div class="pending-cell"><strong>Figma set</strong><code>180:2455</code> con 3 variants (desktop `175:4307` · tablet `180:2261` · mobile `180:2315`)</div>
+        </div>
+      </div>
+
+      <!-- 14 · AuthorCard -->
+      <div class="block">
+        <div class="block__num">14 · Componentes · Firma editorial</div>
+        <h3 class="block__title">AuthorCard</h3>
+        <p class="block__desc">
+          Avatar circular 100×100 + nombre (parrafo-bold) + rol (parrafo · Text/Secondary). Gap externo 15, gap interno 10. Alineación center. Apoya al ManifestoBlock con la firma del director, periodista o columnista.
+        </p>
+        <div class="authorcard">
+          <div class="authorcard__avatar"></div>
+          <div class="authorcard__info">
+            <div class="authorcard__name">Nacho Cardero</div>
+            <div class="authorcard__role">Director de El Confidencial</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13 · FAQItem -->
+      <div class="block">
+        <div class="block__num">15 · Componentes · Item de FAQ</div>
+        <h3 class="block__title">FAQItem</h3>
+        <p class="block__desc">
+          Item del accordion de Preguntas frecuentes. Property <code>state</code>: <code>closed</code> (pregunta + chevron-down) · <code>open</code> (pregunta + chevron-up + respuesta).
+        </p>
+        <div class="sh-grid">
+          <div class="plancard-wrap">
+            <div class="variant-label">state=closed</div>
+            <div class="faqitem">
+              <div class="faqitem__row">
+                <div class="faqitem__question">¿Qué es "Suscríbete con Google"?</div>
+                <ion-icon name="chevron-down" class="faqitem__chevron"></ion-icon>
+              </div>
+            </div>
+          </div>
+          <div class="plancard-wrap">
+            <div class="variant-label">state=open</div>
+            <div class="faqitem">
+              <div class="faqitem__row">
+                <div class="faqitem__question">¿Cómo cancelo mi suscripción?</div>
+                <ion-icon name="chevron-up" class="faqitem__chevron"></ion-icon>
+              </div>
+              <div class="faqitem__answer">Puedes cancelar tu suscripción directamente con Google a través de tu cuenta de Google. Si deseas cancelar tu suscripción, haz click aquí para gestionar tu suscripción (incluyendo cancelaciones) en Google Play.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14 · FAQBlock -->
+      <div class="block">
+        <div class="block__num">16 · Componentes · Bloque FAQ multi-breakpoint</div>
+        <h3 class="block__title">FAQBlock</h3>
+        <p class="block__desc">
+          Heading "Preguntas frecuentes" + subtítulo + accordion de FAQItems. Property <code>breakpoint</code>: <code>desktop</code> (1512w, 2 cols) · <code>tablet</code> (768w, 2 cols estrecho) · <code>mobile</code> (328w, 1 col apilada). Primer componente multi-breakpoint del sistema.
+        </p>
+        <div class="faqblock-grid">
+          <div class="plancard-wrap">
+            <div class="variant-label">breakpoint=desktop · 2 columnas</div>
+            <div class="faqblock">
+              <div class="faqblock__head sectionheader" style="align-items:flex-start;text-align:left;">
+                <div class="sh-h3">Preguntas frecuentes</div>
+                <div class="sh-sub">Consulta tus dudas sobre esta oferta.</div>
+              </div>
+              <div class="faqblock__list">
+                <div class="faqitem"><div class="faqitem__row"><div class="faqitem__question">¿Qué es "Suscríbete con Google"?</div><ion-icon name="chevron-down" class="faqitem__chevron"></ion-icon></div></div>
+                <div class="faqitem"><div class="faqitem__row"><div class="faqitem__question">¿Cómo cancelo mi suscripción?</div><ion-icon name="chevron-up" class="faqitem__chevron"></ion-icon></div><div class="faqitem__answer">Puedes cancelar tu suscripción directamente con Google a través de tu cuenta de Google.</div></div>
+                <div class="faqitem"><div class="faqitem__row"><div class="faqitem__question">¿Puedo utilizar mi suscripción desde cualquier dispositivo?</div><ion-icon name="chevron-down" class="faqitem__chevron"></ion-icon></div></div>
+                <div class="faqitem"><div class="faqitem__row"><div class="faqitem__question">¿Cómo se realiza el pago de la suscripción?</div><ion-icon name="chevron-down" class="faqitem__chevron"></ion-icon></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="plancard-wrap">
+            <div class="variant-label">breakpoint=mobile · 1 columna apilada</div>
+            <div class="faqblock faqblock--mobile">
+              <div class="faqblock__head sectionheader" style="align-items:flex-start;text-align:left;">
+                <div class="sh-h3">Preguntas frecuentes</div>
+                <div class="sh-sub">Consulta tus dudas sobre esta oferta.</div>
+              </div>
+              <div class="faqblock__list">
+                <div class="faqitem"><div class="faqitem__row"><div class="faqitem__question">¿Qué beneficios tienen las suscripciones para empresas?</div><ion-icon name="chevron-up" class="faqitem__chevron"></ion-icon></div><div class="faqitem__answer">Como empresa tendrás acceso a contenido exclusivo y actualizado.</div></div>
+                <div class="faqitem"><div class="faqitem__row"><div class="faqitem__question">¿Cómo puedo suscribir a mi empresa?</div><ion-icon name="chevron-down" class="faqitem__chevron"></ion-icon></div></div>
+                <div class="faqitem"><div class="faqitem__row"><div class="faqitem__question">¿Puedo utilizar mi suscripción desde cualquier dispositivo?</div><ion-icon name="chevron-down" class="faqitem__chevron"></ion-icon></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 15 · ComoFunciona -->
+      <div class="block">
+        <div class="block__num">17 · Componentes · Sección "¿Cómo funciona?"</div>
+        <h3 class="block__title">ComoFunciona</h3>
+        <p class="block__desc">
+          Sección con 3 pasos numerados (círculo negro + número blanco + descripción). Background <code>Marshall 3 / Core/Neutral/100</code>. 3 variants por breakpoint (desktop horizontal · tablet horizontal estrecho · mobile vertical apilado).
+        </p>
+        <div class="comofunciona">
+          <div class="comofunciona__title">¿Cómo funciona?</div>
+          <div class="comofunciona__steps">
+            <div class="step">
+              <div class="step__circle">1</div>
+              <div class="step__text">Compra la suscripción y personalízala con un mensaje.</div>
+            </div>
+            <div class="step__line"></div>
+            <div class="step">
+              <div class="step__circle">2</div>
+              <div class="step__text">Enviaremos un e-mail al receptor con el código de activación.</div>
+            </div>
+            <div class="step__line"></div>
+            <div class="step">
+              <div class="step__circle">3</div>
+              <div class="step__text">El receptor solamente tendrá que canjear su código.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 18 · MuroInline -->
+      <div class="block">
+        <div class="block__num">18 · Componentes · Muro inline (paywall embebido)</div>
+        <h3 class="block__title">MuroInline · ColPrecio</h3>
+        <p class="block__desc">
+          <strong>Widget embed — NO landing.</strong> Se inserta dentro de artículos como paywall para usuarios no-suscritos (anónimos o con suscripción expirada). Hereda visualmente del PlanCard pero con diferencias deliberadas: <em>title en Confi Serif Bold 24</em> (no Sans) para sintonía editorial, tipografía 18 (no 15) para legibilidad inline, y color <code>#828282</code> en metas/subtítulos. Component set Figma <code>447:2971</code> con 4 variants (Desktop/Tablet × Google No/Si).
+        </p>
+
+        <h4 class="card-subhead">Property 1=Desktop · Google=No</h4>
+        <div style="background: var(--m3-neutral-50); padding: 32px; border-radius: 3px; display: flex; justify-content: center;">
+          <div class="muro-inline">
+            <div class="muro-inline__header">
+              <h2 class="muro-inline__title">Artículo para suscriptores</h2>
+              <p class="muro-inline__subtitle">Elige el plan que mejor se adapta a ti y accede a todos los contenidos de El Confidencial sin permanencia</p>
+              <p class="muro-inline__login-line">¿Ya eres suscriptor? <a href="#">Inicia sesión</a></p>
+            </div>
+            <div class="muro-inline__cols">
+              <div class="col-precio">
+                <div class="col-precio__title">Oferta mensual</div>
+                <div class="col-precio__price">
+                  <span class="col-precio__num">0,99</span>
+                  <span class="col-precio__unit-cadence">
+                    <span class="col-precio__unit">€</span>
+                    <span class="col-precio__cadence">/mes</span>
+                  </span>
+                </div>
+                <div class="col-precio__meta">Después 9€/ mes</div>
+                <button class="col-precio__btn">Suscríbete</button>
+              </div>
+              <div class="muro-inline__divider"></div>
+              <div class="col-precio">
+                <div class="col-precio__title">Oferta anual</div>
+                <div class="col-precio__price">
+                  <span class="col-precio__num">59</span>
+                  <span class="col-precio__unit-cadence">
+                    <span class="col-precio__unit">€</span>
+                    <span class="col-precio__cadence">1er año</span>
+                  </span>
+                </div>
+                <div class="col-precio__meta">Después 89€/ mes</div>
+                <button class="col-precio__btn">Suscríbete</button>
+              </div>
+            </div>
+            <p class="muro-inline__footer-line">¿Tienes dudas? <a href="#">Contacta con nosotros</a></p>
+          </div>
+        </div>
+
+        <h4 class="card-subhead">Property 1=Tablet · Google=No</h4>
+        <div style="background: var(--m3-neutral-50); padding: 32px; border-radius: 3px; display: flex; justify-content: flex-start;">
+          <div class="muro-inline muro-inline--tablet">
+            <div class="muro-inline__header">
+              <h2 class="muro-inline__title">Artículo para suscriptores</h2>
+              <p class="muro-inline__subtitle">Elige el plan que mejor se adapta a ti y accede a todos los contenidos de El Confidencial sin permanencia</p>
+              <p class="muro-inline__login-line">¿Ya eres suscriptor? <a href="#">Inicia sesión</a></p>
+            </div>
+            <div class="muro-inline__cols muro-inline__cols--stacked">
+              <div class="col-precio">
+                <div class="col-precio__title">Oferta mensual</div>
+                <div class="col-precio__price">
+                  <span class="col-precio__num">0,99</span>
+                  <span class="col-precio__unit-cadence">
+                    <span class="col-precio__unit">€</span>
+                    <span class="col-precio__cadence">/mes</span>
+                  </span>
+                </div>
+                <div class="col-precio__meta">Después 9€/ mes</div>
+                <button class="col-precio__btn">Suscríbete</button>
+              </div>
+              <div class="muro-inline__divider muro-inline__divider--horizontal"></div>
+              <div class="col-precio">
+                <div class="col-precio__title">Oferta anual</div>
+                <div class="col-precio__price">
+                  <span class="col-precio__num">59</span>
+                  <span class="col-precio__unit-cadence">
+                    <span class="col-precio__unit">€</span>
+                    <span class="col-precio__cadence">1er año</span>
+                  </span>
+                </div>
+                <div class="col-precio__meta">Después 89€/ mes</div>
+                <button class="col-precio__btn">Suscríbete</button>
+              </div>
+            </div>
+            <p class="muro-inline__footer-line">¿Tienes dudas? <a href="#">Contacta con nosotros</a></p>
+          </div>
+        </div>
+
+        <div class="pending-grid" style="margin-top:24px;">
+          <div class="pending-cell"><strong>Property 1</strong>Desktop (640w) · Tablet (389w) — 2 valores</div>
+          <div class="pending-cell"><strong>Google</strong>No / Si — slot extra "Suscríbete con Google" debajo del CTA</div>
+          <div class="pending-cell"><strong>Title typo</strong>Confi Serif Bold 24 (no Sans, intención editorial)</div>
+          <div class="pending-cell"><strong>Subtitle color</strong>#828282 (deuda — bindeado a Text/Secondary #737373)</div>
+          <div class="pending-cell"><strong>Body / CTA size</strong>18 (no 15) · más legible inline</div>
+          <div class="pending-cell"><strong>Price €</strong>Confi Serif Bold 40 (intermedio entre price/unit-lg 42 y futuro menor)</div>
+          <div class="pending-cell"><strong>Cuándo usar</strong>Embed inline en artículos · max 2 precios sin badge</div>
+          <div class="pending-cell"><strong>Figma set</strong><code>447:2971</code> con 4 variants · página 🧱 Muros</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────── PENDIENTE ────────────────── -->
+
+    <section class="section">
+      <h2 class="section__group-title">Pendiente de añadir al kit</h2>
+      <p class="section__group-intro">
+        Bloques que aún no están componentizados. Entrarán cuando se cierren.
+      </p>
+      <div class="pending-grid">
+        <div class="pending-cell"><strong>Header</strong>logo El Confidencial + divider</div>
+        <div class="pending-cell"><strong>PriceTag (primitivo)</strong>número + € + /mes — vive inline en PlanCard</div>
+        <div class="pending-cell"><strong>GoogleSignupButton</strong>como bloque (Button.oauth con logo Google)</div>
+        <div class="pending-cell"><strong>PhotoStrip</strong>3 imágenes editoriales en fila</div>
+        <div class="pending-cell"><strong>ManifestoBlock</strong>AuthorCard + título + párrafo largo + "Leer más"</div>
+      </div>
+    </section>
+
+    <!-- ────────────────── REFERENCIAS ────────────────── -->
+
+    <footer class="refs">
+      <p>
+        <strong>Spec viva:</strong> <code>Landings · ESTADO.md</code> (decisiones D1–D48)<br>
+        <strong>Frame autoritativo de tipografía:</strong> <code>1:9868</code><br>
+        <strong>Frame caso de uso:</strong> <code>1:3510</code> (Landing/Suscribete · desktop 1512w)<br>
+        <strong>Librería de color:</strong> Marshall 3 (<code>MBaHuH8034s6Pg7BgvaJPc</code>)<br>
+        <strong>UI Kit referencia (formato):</strong> <code>1:1626</code><br>
+        <strong>Componentes en Figma (página 🧩 Components):</strong> PlanCard <code>34:1490</code> · PlanCardCompact <code>48:1885</code> <em>(antes GiftCard)</em> · SectionHeader <code>41:1841</code> · Button <code>54:1541</code> · CheckItem <code>56:1824</code> · Icon <code>54:1763</code> · AuthorCard <code>75:1599</code> · FAQItem <code>81:1771</code> · FAQBlock <code>77:1742</code>
+      </p>
+    </footer>
+  </div>
+  <div id="agentation-root"></div>
+</body>
+</html>
